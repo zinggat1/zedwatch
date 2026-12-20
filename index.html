@@ -1,84 +1,33 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8fafc" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Menso by Zinggati • Your 3rd Pair of Eyes in Zambia</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --fg: #0f172a;
-      --muted: #475569;
-      --glass: rgba(255, 255, 255, 0.88);
-      --glass-border: rgba(15, 23, 42, 0.1);
-      --sheet-bg: #ffffff;
-      --field-bg: #f1f5f9;
-      --dot-color: rgba(15, 23, 42, 0.12);
-      --glow-1: rgba(63, 143, 24, 0.14);
-      --glow-2: rgba(14, 165, 233, 0.12);
-      --dock-ring: #f8fafc;
-      --line-1: #16a34a;
-      --line-2: #0284c7;
-    }
-    html[data-theme="dark"] {
-      --bg: #0d111d;
-      --fg: #f8fafc;
-      --muted: #cbd5e1;
-      --glass: rgba(20, 26, 43, 0.82);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --sheet-bg: #121728;
-      --field-bg: rgba(255, 255, 255, 0.06);
-      --dot-color: rgba(255, 255, 255, 0.12);
-      --glow-1: rgba(63, 143, 24, 0.24);
-      --glow-2: rgba(56, 189, 248, 0.16);
-      --dock-ring: #0d111d;
-      --line-1: #4ade80;
-      --line-2: #38bdf8;
-    }
-    html, body {
-      height: 100dvh; overflow: hidden;
-      background: var(--bg); color: var(--fg);
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    .dot-canvas {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 22% 26%, var(--glow-1), transparent 46%),
-        radial-gradient(circle at 78% 66%, var(--glow-2), transparent 46%),
-        radial-gradient(var(--dot-color) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 26px 26px;
-    }
-    .pin-pulse { animation: pinBeat 2.4s ease-in-out infinite; }
-    @keyframes pinBeat {
-      0%,100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.65); opacity: 0.2; }
-    }
-    .glass {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      color: var(--fg);
-    }
-    .muted { color: var(--muted); }
-    .sheet-surface { background: var(--sheet-bg); color: var(--fg); border-top: 1px solid var(--glass-border); }
-    .field { background: var(--field-bg); color: var(--fg); border: 1px solid var(--glass-border); }
-    .dock-ring { border-color: var(--dock-ring); }
-    .sheet-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
-    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
-    .bottom-sheet { transform: translateY(105%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
-    .bottom-sheet.open { transform: translateY(0); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    input, textarea, select { user-select: text; }
-  </style>
-</head>
+<!-- ================= TOP HUD ================= -->
+  <header class="relative z-20 px-3 sm:px-4 pt-3 sm:pt-4 flex items-center justify-between max-w-lg mx-auto w-full gap-2">
+    <div class="glass rounded-2xl px-3 py-2 flex items-center gap-2 min-w-0 flex-1">
+      <img src="logo-zinggati.png" alt="Zinggati"
+           onerror="this.classList.add('hidden'); document.getElementById('logoFallback').classList.remove('hidden');"
+           class="h-7 w-auto object-contain rounded bg-white px-1.5 py-0.5 shrink-0" />
+      <div id="logoFallback" class="hidden w-7 h-7 rounded-lg bg-[#3f8f18] text-white font-black text-xs flex items-center justify-center shrink-0">Z</div>
+      <div class="leading-tight min-w-0">
+        <div class="text-sm font-black tracking-tight whitespace-nowrap">
+          Menso <span class="text-[#3f8f18] font-semibold text-[11px]">by Zinggati</span>
+        </div>
+        <div class="text-[8px] sm:text-[9px] muted uppercase tracking-wider sm:tracking-widest mt-0.5 whitespace-nowrap">
+          3rd-Eye Helper
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button onclick="toggleTheme()" aria-label="Toggle light and dark theme"
+              class="glass rounded-full px-2.5 py-1.5 text-[10px] font-bold flex items-center gap-1 active:scale-95 transition">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel" class="hidden xs:inline sm:inline">Dark</span>
+      </button>
+      <div class="glass rounded-full px-2 py-1.5 flex items-center gap-1 text-[10px] font-bold text-[#3f8f18]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#3f8f18] animate-pulse"></span> ZM
+      </div>
+    </div>
+  </header>
 <body class="font-sans antialiased relative flex flex-col justify-between">
 
   <!-- ================= HUMAN HELPER NETWORK CANVAS ================= -->
