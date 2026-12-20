@@ -6,57 +6,42 @@
   <meta name="theme-color" content="#0b0d17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Menso OS • Eyes on Zambia</title>
+  <title>Menso by Zinggati • Eyes on Zambia</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --bg: #0b0d17; --navy: #14182b; --green: #4ade80; --brand: #3f8f18; }
+    :root { --bg: #0b0d17; --green: #4ade80; }
     html, body {
-      height: 100dvh;
-      overflow: hidden;
-      background: var(--bg);
-      color: #f8fafc;
+      height: 100dvh; overflow: hidden;
+      background: var(--bg); color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
     .grid-bg {
       background-image:
-        linear-gradient(to right, rgba(74, 222, 128, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(74, 222, 128, 0.06) 1px, transparent 1px);
-      background-size: 36px 36px;
+        linear-gradient(to right, rgba(74,222,128,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74,222,128,0.06) 1px, transparent 1px);
+      background-size: 38px 38px;
     }
-    .radar-ring {
-      animation: pulseRing 3.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-    }
+    .radar-ring { animation: pulseRing 3.6s cubic-bezier(0.2,0.8,0.2,1) infinite; }
     @keyframes pulseRing {
-      0% { transform: scale(0.35); opacity: 0.7; }
+      0% { transform: scale(0.35); opacity: 0.65; }
       100% { transform: scale(2.4); opacity: 0; }
     }
-    .pin-pulse {
-      animation: pinBeat 2s ease-in-out infinite;
-    }
+    .pin-pulse { animation: pinBeat 2s ease-in-out infinite; }
     @keyframes pinBeat {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.65); opacity: 0.25; }
-    }
-    .sheet-backdrop {
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
-    }
-    .sheet-backdrop.open {
-      opacity: 1; pointer-events: auto;
-    }
-    .bottom-sheet {
-      transform: translateY(105%);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .bottom-sheet.open {
-      transform: translateY(0);
+      0%,100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.7); opacity: 0.25; }
     }
     .glass {
-      background: rgba(20, 24, 43, 0.72);
+      background: rgba(18, 22, 38, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255,255,255,0.09);
     }
+    .sheet-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .bottom-sheet { transform: translateY(105%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+    .bottom-sheet.open { transform: translateY(0); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     input, textarea, select { user-select: text; }
@@ -64,55 +49,47 @@
 </head>
 <body class="font-sans antialiased relative flex flex-col justify-between">
 
-  <!-- ================= FULL-SCREEN LIVE RADAR CANVAS ================= -->
+  <!-- ================= FULL-SCREEN RADAR CANVAS ================= -->
   <div class="fixed inset-0 grid-bg overflow-hidden">
-    <!-- Subtle Zambia Aerial Texture -->
     <img src="hero-drone.jpg" alt="" onerror="this.style.display='none'"
          class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity scale-105" />
-    <div class="absolute inset-0 bg-gradient-to-b from-[#0b0d17]/90 via-[#0b0d17]/40 to-[#0b0d17]/95"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0b0d17]/90 via-[#0b0d17]/35 to-[#0b0d17]/95"></div>
 
-    <!-- Ambient Radar Rings -->
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-[#4ade80]/20 radar-ring pointer-events-none"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-[#4ade80]/15 radar-ring pointer-events-none" style="animation-delay: 1.8s;"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-[#4ade80]/15 radar-ring pointer-events-none" style="animation-delay:1.8s;"></div>
 
-    <!-- Interactive Live Pins (Tap to open context) -->
-    <button onclick="selectPin('Lusaka', 'Plots, slabs, shops, cars & errands', 'From £39')"
-            class="absolute top-[42%] left-[54%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group">
+    <!-- Tap any pin -> opens Request pre-filled with that town -->
+    <button onclick="openRequestFor('Lusaka')" class="absolute top-[41%] left-[55%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
       <span class="relative flex h-5 w-5 items-center justify-center">
         <span class="absolute inline-flex h-full w-full rounded-full bg-[#4ade80] pin-pulse"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4ade80] shadow-[0_0_12px_#4ade80]"></span>
       </span>
-      <span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold glass text-white tracking-wide">Lusaka</span>
+      <span class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold glass text-white">Lusaka</span>
     </button>
 
-    <button onclick="selectPin('Chisamba', 'Farms, dam liners & roadside plots', 'From £65')"
-            class="absolute top-[33%] left-[36%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+    <button onclick="openRequestFor('Chisamba')" class="absolute top-[31%] left-[34%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
       <span class="relative flex h-4 w-4 items-center justify-center">
         <span class="absolute inline-flex h-full w-full rounded-full bg-[#4ade80] pin-pulse" style="animation-delay:0.6s;"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4ade80]"></span>
       </span>
-      <span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold glass text-slate-200">Chisamba</span>
+      <span class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold glass text-slate-200">Chisamba</span>
     </button>
 
-    <button onclick="selectPin('Copperbelt', 'Kitwe & Ndola builds, sellers & checks', 'From £39')"
-            class="absolute top-[28%] left-[72%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+    <button onclick="openRequestFor('Kitwe / Ndola')" class="absolute top-[27%] left-[72%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
       <span class="relative flex h-4 w-4 items-center justify-center">
         <span class="absolute inline-flex h-full w-full rounded-full bg-amber-400 pin-pulse" style="animation-delay:1.1s;"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
       </span>
-      <span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold glass text-slate-200">Kitwe / Ndola</span>
+      <span class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold glass text-slate-200">Copperbelt</span>
     </button>
 
-    <button onclick="selectPin('Anywhere Else', 'Custom town, highway or rural check', 'Quote First')"
-            class="absolute top-[55%] left-[25%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-      <span class="relative flex h-4 w-4 items-center justify-center">
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
-      </span>
-      <span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold glass text-slate-200">Custom Pin</span>
+    <button onclick="openRequestFor('')" class="absolute top-[56%] left-[27%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
+      <span class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold glass text-slate-200">Other Town</span>
     </button>
   </div>
 
-  <!-- ================= TOP FLOATING HUD ================= -->
+  <!-- ================= TOP HUD ================= -->
   <header class="relative z-20 px-4 pt-4 flex items-center justify-between max-w-lg mx-auto w-full">
     <div class="glass rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
       <div class="w-7 h-7 rounded-lg bg-[#3f8f18] flex items-center justify-center shadow-[0_0_12px_rgba(63,143,24,0.6)]">
@@ -122,50 +99,31 @@
         </svg>
       </div>
       <div class="leading-none">
-        <div class="text-sm font-black tracking-tight">Menso <span class="text-[#4ade80] font-semibold text-[11px]">OS</span></div>
-        <div class="text-[9px] text-slate-400 uppercase tracking-widest mt-0.5">by Zinggati</div>
+        <div class="text-sm font-black tracking-tight">Menso <span class="text-[#4ade80] font-semibold text-[11px]">by Zinggati</span></div>
+        <div class="text-[9px] text-slate-400 uppercase tracking-widest mt-0.5">Eyes on Zambia</div>
       </div>
     </div>
 
     <div class="glass rounded-full px-3 py-1.5 flex items-center gap-1.5 text-[10px] font-bold text-[#4ade80]">
-      <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse"></span>
-      ZM Live
+      <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse"></span> Live
     </div>
   </header>
 
-  <!-- ================= FLOATING LIVE CARD ABOVE DOCK ================= -->
-  <div class="relative z-20 px-4 mb-24 max-w-lg mx-auto w-full space-y-3">
-    <!-- Active Pin Preview Pill -->
-    <div class="glass rounded-3xl p-4 shadow-2xl">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div id="hudTag" class="text-[10px] font-bold uppercase tracking-wider text-[#4ade80]">Tap a pin or launch a brief</div>
-          <h1 id="hudTitle" class="text-lg font-extrabold text-white mt-0.5">Eyes on anything in Zambia</h1>
-          <p id="hudDesc" class="text-xs text-slate-300 mt-0.5">Plots, farms, cars, receipts, shops, or errands—verified & audited.</p>
-        </div>
-        <span id="hudPrice" class="shrink-0 bg-[#3f8f18]/25 border border-[#4ade80]/40 text-[#9df070] text-[11px] font-bold px-2.5 py-1 rounded-full">
-          From £39
-        </span>
-      </div>
-
-      <!-- Horizontal Quick Launch Chips -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3.5 pt-3 border-t border-white/10">
-        <button onclick="openSheet('dispatch', 'Plot / Land Check')" class="shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white transition">📍 Check Spot</button>
-        <button onclick="openSheet('dispatch', 'Farm / Dam Audit')" class="shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white transition">🌾 Farm</button>
-        <button onclick="openSheet('dispatch', 'Car / Seller Check')" class="shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white transition">🚗 Vehicle</button>
-        <button onclick="openSheet('dispatch', 'Custom / Anything Else')" class="shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white transition">✨ Wildcard</button>
-        <button onclick="openSheet('gallery')" class="shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-[11px] font-semibold text-[#9df070] transition">📸 Proof Feed</button>
-      </div>
+  <!-- ================= SINGLE CLEAR PROMPT ABOVE DOCK ================= -->
+  <div class="relative z-20 px-4 mb-24 max-w-lg mx-auto w-full">
+    <div class="glass rounded-3xl p-4 shadow-2xl text-center">
+      <h1 class="text-lg font-extrabold text-white">Need eyes on anything in Zambia?</h1>
+      <p class="text-xs text-slate-300 mt-1">Tap a town pin above—or press <strong class="text-[#4ade80]">+ Request</strong> below. Plots, farms, cars, shops, or errands.</p>
     </div>
   </div>
 
-  <!-- ================= BOTTOM FLOATING APP DOCK ================= -->
+  <!-- ================= BOTTOM FLOATING DOCK ================= -->
   <nav class="fixed bottom-4 left-0 right-0 z-30 px-4">
-    <div class="max-w-md mx-auto glass rounded-[2rem] h-16 px-2 grid grid-cols-5 items-center shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+    <div class="max-w-md mx-auto glass rounded-[2rem] h-16 px-2 grid grid-cols-5 items-center shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
 
-      <button onclick="openSheet('gallery')" class="flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
+      <button onclick="openSheet('proof')" class="flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span class="text-[9px] font-semibold">Feed</span>
+        <span class="text-[9px] font-semibold">Proof</span>
       </button>
 
       <button onclick="openSheet('track')" class="flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
@@ -173,13 +131,12 @@
         <span class="text-[9px] font-semibold">Track</span>
       </button>
 
-      <!-- Glowing Center Dispatch Orb -->
       <div class="flex flex-col items-center justify-center -mt-8">
-        <button onclick="openSheet('dispatch', 'Custom / Anything Else')"
+        <button onclick="openRequestFor('')"
                 class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#3f8f18] to-[#4ade80] text-[#0b0d17] flex items-center justify-center shadow-[0_0_24px_rgba(74,222,128,0.65)] border-4 border-[#0b0d17] active:scale-90 transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
         </button>
-        <span class="text-[9px] font-extrabold text-white mt-0.5 tracking-wide">Dispatch</span>
+        <span class="text-[9px] font-extrabold text-white mt-0.5">Request</span>
       </div>
 
       <button onclick="openSheet('pay')" class="flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
@@ -187,24 +144,24 @@
         <span class="text-[9px] font-semibold">Pay</span>
       </button>
 
-      <button onclick="openSheet('trust')" class="flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
+      <button onclick="openSheet('help')" class="flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
-        <span class="text-[9px] font-semibold">Trust</span>
+        <span class="text-[9px] font-semibold">Help</span>
       </button>
 
     </div>
   </nav>
 
-  <!-- ================= SHEET BACKDROP ================= -->
+  <!-- ================= BACKDROP ================= -->
   <div id="backdrop" onclick="closeAllSheets()" class="sheet-backdrop fixed inset-0 bg-black/65 backdrop-blur-sm z-40"></div>
 
-  <!-- ================= SHEET: DISPATCH / REQUEST ================= -->
-  <div id="sheet-dispatch" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[88dvh] overflow-y-auto no-scrollbar">
+  <!-- ================= SHEET: REQUEST (FORMSPREE) ================= -->
+  <div id="sheet-request" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[88dvh] overflow-y-auto no-scrollbar">
     <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-4">
       <div>
-        <h2 class="text-xl font-black text-white">New Dispatch Brief</h2>
-        <p class="text-[11px] text-slate-400">Free scoping first. No payment until confirmed.</p>
+        <h2 class="text-xl font-black text-white">Send a Request</h2>
+        <p class="text-[11px] text-slate-400">Free quote on WhatsApp first. Pay only if you go ahead.</p>
       </div>
       <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
     </div>
@@ -218,42 +175,37 @@
         <input id="locationInput" type="text" name="location" required placeholder="Town / Area (ZM)"
                class="w-full bg-white/5 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#4ade80]" />
       </div>
-      <select id="packageSelect" name="package"
-              class="w-full bg-[#1a2038] border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#4ade80]">
-        <option>Custom / Anything Else</option>
-        <option>Plot / Land Check</option>
-        <option>Farm / Dam Audit</option>
-        <option>Car / Seller Check</option>
-        <option>Ongoing Monthly Watch</option>
-      </select>
-      <textarea name="details" rows="3" required placeholder="What should our eyes check, photograph, or verify?"
+      <textarea name="details" rows="4" required placeholder="What should we check, photograph, or verify?"
                 class="w-full bg-white/5 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#4ade80]"></textarea>
       <button type="submit"
-              class="w-full bg-gradient-to-r from-[#3f8f18] to-[#4ade80] text-[#0b0d17] font-black py-3.5 rounded-2xl text-sm shadow-[0_0_20px_rgba(74,222,128,0.35)] active:scale-[0.99] transition">
-        Launch Request →
+              class="w-full bg-gradient-to-r from-[#3f8f18] to-[#4ade80] text-[#0b0d17] font-black py-3.5 rounded-2xl text-sm shadow-[0_0_20px_rgba(74,222,128,0.35)]">
+        Send Request →
       </button>
     </form>
   </div>
 
-  <!-- ================= SHEET: GALLERY / FEED ================= -->
-  <div id="sheet-gallery" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
+  <!-- ================= SHEET: PROOF (REAL EXAMPLES) ================= -->
+  <div id="sheet-proof" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
     <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-black text-white">Verified Field Feed</h2>
+      <div>
+        <h2 class="text-lg font-black text-white">Real Proof Examples</h2>
+        <p class="text-[11px] text-slate-400">Sample snapshots from past Zambian ground checks.</p>
+      </div>
       <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
     </div>
     <div class="grid grid-cols-2 gap-3">
       <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
         <img src="hero-drone.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
-        <div class="p-2.5"><div class="text-[11px] font-bold">Roadside Plot</div><div class="text-[10px] text-slate-400">Aerial front check</div></div>
+        <div class="p-2.5"><div class="text-[11px] font-bold">Roadside Plot</div><div class="text-[10px] text-slate-400">Aerial check</div></div>
       </div>
       <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
         <img src="farm-aerial.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
-        <div class="p-2.5"><div class="text-[11px] font-bold">Rural Farm</div><div class="text-[10px] text-slate-400">Homestead & clearing</div></div>
+        <div class="p-2.5"><div class="text-[11px] font-bold">Rural Farm</div><div class="text-[10px] text-slate-400">Clearing & sheds</div></div>
       </div>
       <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
         <img src="dam-liner.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
-        <div class="p-2.5"><div class="text-[11px] font-bold">Dam Liner</div><div class="text-[10px] text-slate-400">Condition & install</div></div>
+        <div class="p-2.5"><div class="text-[11px] font-bold">Dam Liner</div><div class="text-[10px] text-slate-400">Install condition</div></div>
       </div>
       <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
         <img src="interior-build.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
@@ -262,25 +214,23 @@
     </div>
   </div>
 
-  <!-- ================= SHEET: TRACK ================= -->
+  <!-- ================= SHEET: TRACK (REAL JOB LOOKUP) ================= -->
   <div id="sheet-track" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
     <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-black text-white">Live Job Tracker</h2>
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-black text-white">Track Your Job</h2>
       <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
     </div>
-    <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl p-3.5 mb-4">
-      <div>
-        <div class="text-[10px] text-[#4ade80] font-bold uppercase">Demo #ZW-104</div>
-        <div class="text-sm font-bold">Meanwood Spot Check</div>
-      </div>
-      <span class="bg-[#4ade80]/20 text-[#4ade80] text-[10px] font-bold px-2.5 py-1 rounded-full">Delivered</span>
+    <p class="text-[11px] text-slate-400 mb-3">Enter your private Job ID from WhatsApp. Demo: <button onclick="document.getElementById('jobInput').value='ZW-104'; lookupJob();" class="font-mono text-[#4ade80] underline">ZW-104</button></p>
+
+    <div class="flex gap-2 mb-4">
+      <input id="jobInput" type="text" placeholder="e.g. ZW-104" class="flex-1 bg-white/5 border border-white/15 rounded-2xl px-4 py-2.5 text-sm font-mono uppercase text-white focus:outline-none focus:border-[#4ade80]" />
+      <button onclick="lookupJob()" class="bg-[#3f8f18] text-white font-bold px-5 rounded-2xl text-sm">Check</button>
     </div>
-    <ol class="border-l-2 border-[#4ade80]/60 ml-2.5 space-y-4 text-xs">
-      <li class="ml-4 relative"><span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#4ade80]"></span><div class="font-bold text-white">Brief Confirmed</div><div class="text-slate-400">Paid in GBP • Client details hidden</div></li>
-      <li class="ml-4 relative"><span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#4ade80]"></span><div class="font-bold text-white">Agent On-Site</div><div class="text-slate-400 font-mono">-15.3512, 28.3941 • 12 photos + video</div></li>
-      <li class="ml-4 relative"><span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#4ade80]"></span><div class="font-bold text-white">UK Audit Passed</div><div class="text-slate-400">Report sent to client WhatsApp</div></li>
-    </ol>
+
+    <div id="jobOutput" class="bg-white/5 border border-white/10 rounded-2xl p-4 text-xs text-slate-300">
+      Type a Job ID above to see live status.
+    </div>
   </div>
 
   <!-- ================= SHEET: PAY ================= -->
@@ -288,66 +238,87 @@
     <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-4">
       <div>
-        <h2 class="text-lg font-black text-white">Checkout</h2>
-        <p class="text-[11px] text-slate-400">Settle your confirmed WhatsApp quote.</p>
+        <h2 class="text-lg font-black text-white">Pay Confirmed Quote</h2>
+        <p class="text-[11px] text-slate-400">Guide rates: From £39 (Quick) • From £65 (Deep Dive)</p>
       </div>
       <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
     </div>
     <div class="space-y-3">
       <a href="https://buy.stripe.com/aFa5kEbjsh2zay31OV7Zu00" target="_blank" rel="noopener"
-         class="flex items-center justify-between w-full bg-white text-[#0b0d17] font-extrabold px-5 py-4 rounded-2xl text-sm active:scale-[0.99] transition">
-        <span>Pay with Stripe (Card / Apple Pay)</span><span>→</span>
+         class="flex items-center justify-between w-full bg-white text-[#0b0d17] font-extrabold px-5 py-4 rounded-2xl text-sm">
+        <span>Stripe (Card / Apple Pay)</span><span>→</span>
       </a>
       <a href="https://www.paypal.com/ncp/payment/9437KH99WTKMG" target="_blank" rel="noopener"
-         class="flex items-center justify-between w-full bg-white/10 border border-white/15 text-white font-bold px-5 py-4 rounded-2xl text-sm active:scale-[0.99] transition">
-        <span>Pay with PayPal</span><span>→</span>
+         class="flex items-center justify-between w-full bg-white/10 border border-white/15 text-white font-bold px-5 py-4 rounded-2xl text-sm">
+        <span>PayPal</span><span>→</span>
       </a>
     </div>
-    <p class="text-[10px] text-slate-400 text-center mt-4">Guide rates: Quick Look from £39 • Deep Dive from £65 • Monthly from £115</p>
   </div>
 
-  <!-- ================= SHEET: TRUST ================= -->
-  <div id="sheet-trust" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
+  <!-- ================= SHEET: HELP / TRUST ================= -->
+  <div id="sheet-help" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121626] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
     <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-black text-white">No Proof, No Pay</h2>
+      <h2 class="text-lg font-black text-white">How It Works & Trust</h2>
       <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
     </div>
-    <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white block mb-0.5">Private by Default</strong>Agents never see your phone number, name, or budget—zero side-deals.</div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white block mb-0.5">GPS & Unedited Proof</strong>Live pin + video verified in the UK before any agent gets paid.</div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white block mb-0.5">Scope Limits</strong>Visual reporting only—no illegal tasks, holding cash, or legal title sign-offs.</div>
+    <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white">1. Send Request</strong> — Free. Tell us what you need checked.</div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white">2. Agree & Pay</strong> — We confirm price on WhatsApp, then send Stripe/PayPal.</div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white">3. No Proof, No Pay</strong> — Agents never see your contact details and only get paid after we verify GPS + video.</div>
     </div>
   </div>
 
   <script>
-    function selectPin(town, desc, price) {
-      document.getElementById('hudTag').textContent = 'Selected Pin • ' + town;
-      document.getElementById('hudTitle').textContent = town + ' Coverage Active';
-      document.getElementById('hudDesc').textContent = desc;
-      document.getElementById('hudPrice').textContent = price;
-      const loc = document.getElementById('locationInput');
-      if (loc && town !== 'Anywhere Else') loc.value = town;
-    }
+    // ---- UPDATE LIVE JOBS RIGHT HERE (takes 30s on GitHub) ----
+    const JOBS = {
+      "ZW-104": {
+        title: "Meanwood Spot Check",
+        stage: 3, // 0=Received, 1=Dispatched, 2=On-Site, 3=Delivered
+        status: "Delivered",
+        note: "GPS -15.3512, 28.3941 • 12 photos + 95s video sent to WhatsApp."
+      }
+    };
+    const STAGES = ["Received", "Dispatched", "On-Site", "Delivered"];
 
-    function openSheet(name, preset) {
+    function openSheet(name) {
       closeAllSheets();
       document.getElementById('backdrop').classList.add('open');
-      const sheet = document.getElementById('sheet-' + name);
-      if (sheet) sheet.classList.add('open');
-      if (preset) {
-        const sel = document.getElementById('packageSelect');
-        if (sel) {
-          for (let i = 0; i < sel.options.length; i++) {
-            if (sel.options[i].text === preset) { sel.selectedIndex = i; break; }
-          }
-        }
-      }
+      const s = document.getElementById('sheet-' + name);
+      if (s) s.classList.add('open');
+    }
+
+    function openRequestFor(town) {
+      document.getElementById('locationInput').value = town;
+      openSheet('request');
     }
 
     function closeAllSheets() {
       document.getElementById('backdrop').classList.remove('open');
       document.querySelectorAll('.bottom-sheet').forEach(s => s.classList.remove('open'));
+    }
+
+    function lookupJob() {
+      const id = (document.getElementById('jobInput').value || '').trim().toUpperCase();
+      const out = document.getElementById('jobOutput');
+      const job = JOBS[id];
+      if (!job) {
+        out.innerHTML = `<span class="text-amber-400 font-semibold">Job "${id || '—'}" not found.</span> Check your WhatsApp confirmation code (or try <span class="font-mono text-white">ZW-104</span>).`;
+        return;
+      }
+      const steps = STAGES.map((label, i) => `
+        <div class="flex items-center gap-2 ${i <= job.stage ? 'text-[#4ade80] font-bold' : 'text-slate-500'}">
+          <span class="w-2.5 h-2.5 rounded-full ${i <= job.stage ? 'bg-[#4ade80]' : 'bg-slate-600'}"></span>
+          <span>${label}</span>
+        </div>`).join('');
+      out.innerHTML = `
+        <div class="flex justify-between items-center mb-3">
+          <div><div class="text-[10px] text-slate-400 font-mono">${id}</div><div class="text-sm font-bold text-white">${job.title}</div></div>
+          <span class="bg-[#4ade80]/20 text-[#4ade80] text-[10px] font-bold px-2.5 py-1 rounded-full">${job.status}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-3">${steps}</div>
+        <div class="text-[11px] text-slate-300 border-t border-white/10 pt-2.5">${job.note}</div>
+      `;
     }
   </script>
 </body>
