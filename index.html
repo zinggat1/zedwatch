@@ -171,4 +171,149 @@
                class="w-full bg-white/5 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#4ade80]" />
       </div>
       <textarea name="details" rows="4" required placeholder="What errand, check, receipt, or item should we look at?"
-                class="w-full bg-white/5 border border-white/15 rounded-2
+                class="w-full bg-white/5 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#4ade80]"></textarea>
+      <button type="submit"
+              class="w-full bg-gradient-to-r from-[#3f8f18] to-[#4ade80] text-[#0d111d] font-black py-3.5 rounded-2xl text-sm shadow-[0_0_20px_rgba(74,222,128,0.35)]">
+        Send Request →
+      </button>
+    </form>
+  </div>
+
+  <!-- ================= SHEET: PROOF ================= -->
+  <div id="sheet-proof" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121728] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
+    <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-black text-white">Real Field Proof</h2>
+        <p class="text-[11px] text-slate-400">Ground-level snapshots from Zambia—farms, ponds, plots & builds.</p>
+      </div>
+      <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
+        <img src="farm-aerial.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
+        <div class="p-2.5"><div class="text-[11px] font-bold">Farm & Clearing</div><div class="text-[10px] text-slate-400">Caretaker & site check</div></div>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
+        <img src="dam-liner.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
+        <div class="p-2.5"><div class="text-[11px] font-bold">Pond Liner</div><div class="text-[10px] text-slate-400">Install verification</div></div>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
+        <img src="plot-slab.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
+        <div class="p-2.5"><div class="text-[11px] font-bold">Slab & Fence</div><div class="text-[10px] text-slate-400">Progress spot-check</div></div>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10">
+        <img src="interior-build.jpg" onerror="this.style.display='none'" class="w-full h-28 object-cover" />
+        <div class="p-2.5"><div class="text-[11px] font-bold">Interior Walkthrough</div><div class="text-[10px] text-slate-400">Room & finish check</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHEET: TRACK ================= -->
+  <div id="sheet-track" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121728] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
+    <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-black text-white">Track Your Request</h2>
+      <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+    </div>
+    <p class="text-[11px] text-slate-400 mb-3">Enter your Job ID from WhatsApp. Sample: <button onclick="document.getElementById('jobInput').value='ZW-104'; lookupJob();" class="font-mono text-[#4ade80] underline">ZW-104</button></p>
+    <div class="flex gap-2 mb-4">
+      <input id="jobInput" type="text" placeholder="e.g. ZW-104" class="flex-1 bg-white/5 border border-white/15 rounded-2xl px-4 py-2.5 text-sm font-mono uppercase text-white focus:outline-none focus:border-[#4ade80]" />
+      <button onclick="lookupJob()" class="bg-[#3f8f18] text-white font-bold px-5 rounded-2xl text-sm">Check</button>
+    </div>
+    <div id="jobOutput" class="bg-white/5 border border-white/10 rounded-2xl p-4 text-xs text-slate-300">
+      Type a Job ID above to see live status.
+    </div>
+  </div>
+
+  <!-- ================= SHEET: PAY ================= -->
+  <div id="sheet-pay" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121728] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
+    <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-black text-white">Pay Confirmed Quote</h2>
+        <p class="text-[11px] text-slate-400">Guide rates: from £39 (errand/spot) • from £65 (deep check)</p>
+      </div>
+      <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+    </div>
+    <div class="space-y-3">
+      <a href="https://buy.stripe.com/aFa5kEbjsh2zay31OV7Zu00" target="_blank" rel="noopener"
+         class="flex items-center justify-between w-full bg-white text-[#0d111d] font-extrabold px-5 py-4 rounded-2xl text-sm">
+        <span>Stripe (Card / Apple Pay)</span><span>→</span>
+      </a>
+      <a href="https://www.paypal.com/ncp/payment/9437KH99WTKMG" target="_blank" rel="noopener"
+         class="flex items-center justify-between w-full bg-white/10 border border-white/15 text-white font-bold px-5 py-4 rounded-2xl text-sm">
+        <span>PayPal</span><span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= SHEET: HELP ================= -->
+  <div id="sheet-help" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-[#121728] border-t border-white/15 rounded-t-[2rem] p-5 pb-8 max-h-[85dvh] overflow-y-auto no-scrollbar">
+    <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-black text-white">How It Works</h2>
+      <button onclick="closeAllSheets()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+    </div>
+    <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white">1. Ask</strong> — Tell us what errand, check, or item needs eyes on it.</div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white">2. Confirm</strong> — Agree scope & GBP price on WhatsApp first.</div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5"><strong class="text-white">3. No Proof, No Pay</strong> — Helpers never get your contact info and only get paid after we audit GPS + video.</div>
+    </div>
+  </div>
+
+  <script>
+    const JOBS = {
+      "ZW-104": {
+        title: "Meanwood Spot & Materials Check",
+        stage: 3,
+        status: "Delivered",
+        note: "GPS -15.3512, 28.3941 • 12 photos + 95s video sent to WhatsApp."
+      }
+    };
+    const STAGES = ["Received", "Dispatched", "On-Site", "Delivered"];
+
+    function openSheet(name) {
+      closeAllSheets();
+      document.getElementById('backdrop').classList.add('open');
+      const s = document.getElementById('sheet-' + name);
+      if (s) s.classList.add('open');
+    }
+
+    function openRequestWith(title, sub) {
+      document.getElementById('taskTypeInput').value = title;
+      document.getElementById('reqHeading').textContent = title;
+      document.getElementById('reqSub').textContent = sub || 'Free quote on WhatsApp first. Pay only if you go ahead.';
+      openSheet('request');
+    }
+
+    function closeAllSheets() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.querySelectorAll('.bottom-sheet').forEach(s => s.classList.remove('open'));
+    }
+
+    function lookupJob() {
+      const id = (document.getElementById('jobInput').value || '').trim().toUpperCase();
+      const out = document.getElementById('jobOutput');
+      const job = JOBS[id];
+      if (!job) {
+        out.innerHTML = `<span class="text-amber-400 font-semibold">Job "${id || '—'}" not found.</span> Check your WhatsApp code (try <span class="font-mono text-white">ZW-104</span>).`;
+        return;
+      }
+      const steps = STAGES.map((label, i) => `
+        <div class="flex items-center gap-2 ${i <= job.stage ? 'text-[#4ade80] font-bold' : 'text-slate-500'}">
+          <span class="w-2.5 h-2.5 rounded-full ${i <= job.stage ? 'bg-[#4ade80]' : 'bg-slate-600'}"></span>
+          <span>${label}</span>
+        </div>`).join('');
+      out.innerHTML = `
+        <div class="flex justify-between items-center mb-3">
+          <div><div class="text-[10px] text-slate-400 font-mono">${id}</div><div class="text-sm font-bold text-white">${job.title}</div></div>
+          <span class="bg-[#4ade80]/20 text-[#4ade80] text-[10px] font-bold px-2.5 py-1 rounded-full">${job.status}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-3">${steps}</div>
+        <div class="text-[11px] text-slate-300 border-t border-white/10 pt-2.5">${job.note}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
