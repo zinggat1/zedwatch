@@ -3,60 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZedWatch | Independent Site Inspections & Project Watch in Zambia</title>
+  <title>Menso by Zinggati | Independent Eyes on the Ground in Zambia</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
-  <!-- Sticky Navigation -->
-  <header class="bg-emerald-950/95 backdrop-blur text-white py-4 px-6 sticky top-0 z-50 shadow-md border-b border-emerald-800">
+  <!-- Sticky Navigation with Custom Menso Eye Logo -->
+  <header class="bg-[#232645] text-white py-4 px-6 sticky top-0 z-50 shadow-md border-b border-white/10">
     <div class="max-w-6xl mx-auto flex justify-between items-center">
-      <a href="#" class="text-xl font-extrabold tracking-wide flex items-center gap-2">
-        <span class="bg-amber-400 text-emerald-950 px-2 py-0.5 rounded text-sm font-black">ZW</span>
-        <span>ZedWatch <span class="text-amber-400 font-normal text-sm hidden sm:inline">UK → ZM</span></span>
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Custom SVG Eye Logo ("Menso") -->
+        <div class="w-10 h-10 rounded-xl bg-[#3f8f18] flex items-center justify-center shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3" fill="white"/>
+            <circle cx="12" cy="12" r="1.2" fill="#232645"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-xl font-black tracking-tight flex items-baseline gap-1.5">
+            <span>Menso</span>
+            <span class="text-xs font-semibold text-[#7ae048] tracking-normal">by Zinggati</span>
+          </div>
+          <div class="text-[10px] text-slate-300 uppercase tracking-widest">Eyes on the Ground • ZM</div>
+        </div>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-emerald-100">
-        <a href="#how-it-works" class="hover:text-amber-400 transition">How It Works</a>
-        <a href="#services" class="hover:text-amber-400 transition">What We Check</a>
-        <a href="#pricing" class="hover:text-amber-400 transition">Pricing</a>
-        <a href="#faq" class="hover:text-amber-400 transition">FAQ</a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#how-it-works" class="hover:text-[#7ae048] transition">How It Works</a>
+        <a href="#gallery" class="hover:text-[#7ae048] transition">Real Field Work</a>
+        <a href="#pricing" class="hover:text-[#7ae048] transition">Pricing</a>
+        <a href="#faq" class="hover:text-[#7ae048] transition">FAQ</a>
       </nav>
-      <a href="#book" class="bg-amber-400 text-emerald-950 font-bold px-4 py-2 rounded-lg text-sm hover:bg-amber-300 transition shadow">
-        Book Inspection
+      <a href="#book" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-4 py-2 rounded-lg text-sm transition shadow">
+        Book Menso
       </a>
     </div>
   </header>
 
-  <!-- Hero Section with Background Image -->
-  <section class="relative bg-emerald-950 text-white overflow-hidden">
+  <!-- Hero Section Using Your Real Aerial Drone Photo -->
+  <section class="relative bg-[#232645] text-white overflow-hidden">
     <img
-      src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80"
-      alt="Construction site inspection"
-      class="absolute inset-0 w-full h-full object-cover opacity-25"
+      src="hero-drone.jpg"
+      alt="Aerial view of roadside plot and farmland in Zambia"
+      class="absolute inset-0 w-full h-full object-cover opacity-35"
     />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#232645]/95 via-[#232645]/75 to-[#232645]/40"></div>
+
     <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-12 gap-10 items-center">
       <div class="md:col-span-7">
-        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
-          Built for the Zambian Diaspora (UK • US • EU • SA)
+        <span class="inline-flex items-center gap-2 bg-[#3f8f18]/30 text-[#9df070] border border-[#3f8f18]/60 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+          <span>●</span> menso.zinggati.com • UK → Zambia
         </span>
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-          See What’s Really Happening On Your Project Back Home.
+          Your Trusted Eyes on Every Plot, Farm & Build in Zambia.
         </h1>
-        <p class="text-lg text-emerald-100 max-w-xl mb-8 leading-relaxed">
-          Stop relying on recycled photos or awkward family updates. We send independent, vetted local agents to inspect your plot, house build, or errand in Zambia—delivering <strong class="text-white">GPS-pinned photos, walkthrough videos, and honest reports</strong> straight to your WhatsApp within 48 hours.
+        <p class="text-lg text-slate-200 max-w-xl mb-8 leading-relaxed">
+          <em>"Menso"</em> means eyes. Stop relying on recycled photos or awkward family updates. We send vetted local agents to inspect your land, farm projects, dams, and construction sites—delivering <strong class="text-white">GPS-pinned photos, drone/walkthrough video, and honest reports</strong> straight to your WhatsApp.
         </p>
         <div class="flex flex-wrap gap-4">
-          <a href="#book" class="bg-amber-400 text-emerald-950 font-bold px-7 py-3.5 rounded-xl shadow-lg hover:bg-amber-300 transition">
+          <a href="#book" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
             Request a Site Visit — From £39
           </a>
-          <a href="#sample-report" class="bg-white/10 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/20 transition">
-            See Sample Report
+          <a href="#gallery" class="bg-white/10 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/20 transition">
+            View Real Field Reports
           </a>
         </div>
-        <div class="mt-8 flex flex-wrap gap-6 text-xs text-emerald-200 font-medium">
+        <div class="mt-8 flex flex-wrap gap-6 text-xs text-slate-200 font-medium">
           <span>✓ Live GPS Pin Included</span>
-          <span>✓ Unannounced Visits Available</span>
-          <span>✓ Secure GBP Payments</span>
+          <span>✓ Unannounced Spot Checks</span>
+          <span>✓ Drone & Ground Coverage</span>
         </div>
       </div>
 
@@ -64,20 +80,20 @@
       <div class="md:col-span-5 hidden md:block">
         <div class="bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
           <img
-            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80"
-            alt="Modern residential construction progress"
-            class="w-full h-52 object-cover"
+            src="farm-aerial.jpg"
+            alt="Zambian farm aerial inspection"
+            class="w-full h-56 object-cover"
           />
           <div class="p-5">
             <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-bold uppercase text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Verified Visit</span>
+              <span class="text-xs font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2.5 py-0.5 rounded-full">Verified Field Visit</span>
               <span class="text-xs text-slate-500">48hr Turnaround</span>
             </div>
-            <h3 class="font-bold text-slate-900 mb-1">Ibex Hill / Meanwood Build Check</h3>
-            <p class="text-xs text-slate-600 mb-3">GPS-verified • 14 angle photos • 90s narrated video walkthrough • Material count sheet.</p>
+            <h3 class="font-bold text-[#232645] mb-1">Farm & Rural Homestead Audit</h3>
+            <p class="text-xs text-slate-600 mb-3">Aerial boundaries • Roofed structures • Road & borehole access • Honest site notes.</p>
             <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
-              <span class="font-semibold text-emerald-800">Report Delivered to UK WhatsApp</span>
-              <span class="text-amber-500 font-bold">★★★★★</span>
+              <span class="font-semibold text-[#232645]">Delivered to UK WhatsApp</span>
+              <span class="text-[#3f8f18] font-bold">GPS Verified</span>
             </div>
           </div>
         </div>
@@ -89,218 +105,155 @@
   <section class="bg-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-emerald-900">48 hrs</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-[#232645]">48 hrs</div>
         <div class="text-xs text-slate-500 mt-1">Average Report Turnaround</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-emerald-900">100%</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-[#3f8f18]">100%</div>
         <div class="text-xs text-slate-500 mt-1">GPS & Timestamp Verified</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-emerald-900">Zero</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-[#232645]">Zero</div>
         <div class="text-xs text-slate-500 mt-1">Middleman Bias or Side-Deals</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-emerald-900">GBP £</div>
-        <div class="text-xs text-slate-500 mt-1">Simple, Transparent Pricing</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-[#3f8f18]">GBP £</div>
+        <div class="text-xs text-slate-500 mt-1">Transparent Diaspora Pricing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Field Gallery (Your Uploaded Photos!) -->
+  <section id="gallery" class="max-w-6xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">Real Zambian Ground Proof</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-[#232645] mt-2">What Menso Captures For You</h2>
+      <p class="text-slate-600 mt-3">Real examples from rural farms, roadside plots, water infrastructure, and residential builds across Zambia.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Image 1 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+        <div class="overflow-hidden h-52">
+          <img src="hero-drone.jpg" alt="Roadside plot drone view" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-5">
+          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Roadside & Commercial</span>
+          <h3 class="font-bold text-[#232645] mt-2 mb-1">Highway & Plot Frontage</h3>
+          <p class="text-xs text-slate-600">Aerial verification of roadside access, wall fences, neighboring plots, and active clearing.</p>
+        </div>
+      </div>
+
+      <!-- Image 2 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+        <div class="overflow-hidden h-52">
+          <img src="farm-aerial.jpg" alt="Farm homestead aerial view" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-5">
+          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Farms & Smallholdings</span>
+          <h3 class="font-bold text-[#232645] mt-2 mb-1">Rural Farm Progress</h3>
+          <p class="text-xs text-slate-600">Check land clearing, structures, livestock sheds, and caretaker activity on remote farms.</p>
+        </div>
+      </div>
+
+      <!-- Image 3 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+        <div class="overflow-hidden h-52">
+          <img src="dam-liner.jpg" alt="Fish pond dam liner inspection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-5">
+          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Agro & Water Projects</span>
+          <h3 class="font-bold text-[#232645] mt-2 mb-1">Ponds, Dams & Irrigation</h3>
+          <p class="text-xs text-slate-600">Inspect dam liner condition, water levels, boreholes, piping, and poultry/storage blocks.</p>
+        </div>
+      </div>
+
+      <!-- Image 4 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+        <div class="overflow-hidden h-52">
+          <img src="plot-slab.jpg" alt="Residential plot concrete slab" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-5">
+          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Bare Land & Slabs</span>
+          <h3 class="font-bold text-[#232645] mt-2 mb-1">Slab & Wall-Fence Checks</h3>
+          <p class="text-xs text-slate-600">Verify poured foundations, overgrown grass, encroachment, and nearby utility poles.</p>
+        </div>
+      </div>
+
+      <!-- Image 5 -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
+        <div class="overflow-hidden h-52">
+          <img src="interior-build.jpg" alt="Interior room finishing inspection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-5">
+          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Interior & Finishing</span>
+          <h3 class="font-bold text-[#232645] mt-2 mb-1">Room-by-Room Proof</h3>
+          <p class="text-xs text-slate-600">Confirm plastering, burglar bars, roof sheets, wiring conduits, and active site work.</p>
+        </div>
+      </div>
+
+      <!-- Image 6 / Custom CTA Card -->
+      <div class="bg-[#232645] text-white rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+        <div>
+          <span class="text-[10px] font-bold uppercase text-[#7ae048] bg-white/10 px-2 py-0.5 rounded">Custom Checks</span>
+          <h3 class="font-bold text-xl mt-3 mb-2">Need Eyes Somewhere Else?</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">From verifying shop stock and supplier deliveries to inspecting rental homes before tenants move in—if it’s in Zambia, we can put eyes on it.</p>
+        </div>
+        <a href="#book" class="mt-6 inline-block text-center bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
+          Request Custom Check →
+        </a>
       </div>
     </div>
   </section>
 
   <!-- How It Works -->
-  <section id="how-it-works" class="max-w-6xl mx-auto px-6 py-20">
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="text-emerald-700 font-bold text-xs uppercase tracking-wider">Simple 4-Step Process</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">How ZedWatch Works</h2>
-      <p class="text-slate-600 mt-3">You stay in the UK. We put trusted eyes and ears directly on your ground in Zambia.</p>
-    </div>
-
-    <div class="grid md:grid-cols-4 gap-6">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-        <div class="w-10 h-10 bg-emerald-900 text-amber-400 font-black rounded-xl flex items-center justify-center mb-4">1</div>
-        <h3 class="font-bold text-lg mb-2">Submit Your Request</h3>
-        <p class="text-sm text-slate-600">Fill out the quick form below with the plot/house location, city, and exactly what you want us to verify.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-        <div class="w-10 h-10 bg-emerald-900 text-amber-400 font-black rounded-xl flex items-center justify-center mb-4">2</div>
-        <h3 class="font-bold text-lg mb-2">Confirm & Pay in GBP</h3>
-        <p class="text-sm text-slate-600">We confirm inspector availability on WhatsApp and send a secure GBP payment link (no hidden fees).</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-        <div class="w-10 h-10 bg-emerald-900 text-amber-400 font-black rounded-xl flex items-center justify-center mb-4">3</div>
-        <h3 class="font-bold text-lg mb-2">On-Site Verification</h3>
-        <p class="text-sm text-slate-600">Our vetted agent visits the site, drops a live GPS location pin, captures wide & close-up photos, and records video.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-        <div class="w-10 h-10 bg-emerald-900 text-amber-400 font-black rounded-xl flex items-center justify-center mb-4">4</div>
-        <h3 class="font-bold text-lg mb-2">WhatsApp Report Delivery</h3>
-        <p class="text-sm text-slate-600">Within 48 hours, you receive a clean, private link with all media plus written progress notes straight to your phone.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- What We Inspect (Visual Cards) -->
-  <section id="services" class="bg-slate-100 py-20 border-y border-slate-200">
+  <section id="how-it-works" class="bg-slate-100 py-20 border-y border-slate-200">
     <div class="max-w-6xl mx-auto px-6">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-emerald-700 font-bold text-xs uppercase tracking-wider">Comprehensive Coverage</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">What We Can Inspect For You</h2>
-        <p class="text-slate-600 mt-3">Whether you are buying bare land, building a home stage-by-stage, or checking on a family project.</p>
+        <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">Simple 4-Step Process</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-[#232645] mt-2">How Menso Works</h2>
+        <p class="text-slate-600 mt-3">Zero stress, zero middlemen—complete transparency from your phone in the UK.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Card 1 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-md transition">
-          <img
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
-            alt="Vacant land and plot inspection"
-            class="w-full h-48 object-cover"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Vacant Plots & Land Checks</h3>
-            <p class="text-sm text-slate-600 mb-4">Verify a plot actually exists before paying a deposit, check for encroachment/squatters, and inspect access roads and power lines nearby.</p>
-            <ul class="text-xs text-slate-700 space-y-1.5 font-medium">
-              <li>• Boundary beacon visibility check</li>
-              <li>• Nearby development & road access video</li>
-              <li>• Neighborhood context & GPS coordinates</li>
-            </ul>
-          </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 bg-[#232645] text-[#7ae048] font-black rounded-xl flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-lg text-[#232645] mb-2">Submit Request</h3>
+          <p class="text-sm text-slate-600">Tell us the location, project type, and exact things you want verified via the form below.</p>
         </div>
-
-        <!-- Card 2 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-md transition">
-          <img
-            src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=800&q=80"
-            alt="House construction progress watch"
-            class="w-full h-48 object-cover"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-slate-900 mb-2">House Build & Renovation Watch</h3>
-            <p class="text-sm text-slate-600 mb-4">Confirm foundation, slab, window level, ring beam, roofing, and finishing work before releasing the next stage payment to your contractor.</p>
-            <ul class="text-xs text-slate-700 space-y-1.5 font-medium">
-              <li>• Exterior & interior room-by-room walkthrough</li>
-              <li>• Count visible cement bags, blocks, or steel</li>
-              <li>• Compare progress against previous visits</li>
-            </ul>
-          </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 bg-[#232645] text-[#7ae048] font-black rounded-xl flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-lg text-[#232645] mb-2">Confirm & Pay</h3>
+          <p class="text-sm text-slate-600">We confirm inspector availability on WhatsApp and send a secure GBP payment link.</p>
         </div>
-
-        <!-- Card 3 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-md transition">
-          <img
-            src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
-            alt="Completed property and business errand check"
-            class="w-full h-48 object-cover"
-          />
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Rentals, Errands & Businesses</h3>
-            <p class="text-sm text-slate-600 mb-4">Need someone to inspect a rental house condition, verify shop stock/signage, or confirm a school/supplier delivery? We handle custom checks.</p>
-            <ul class="text-xs text-slate-700 space-y-1.5 font-medium">
-              <li>• Tenant move-in / move-out photo inventory</li>
-              <li>• Roadside / commercial plot visibility checks</li>
-              <li>• Custom document pickup or receipt verification</li>
-            </ul>
-          </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 bg-[#232645] text-[#7ae048] font-black rounded-xl flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-lg text-[#232645] mb-2">On-Site Verification</h3>
+          <p class="text-sm text-slate-600">Our agent visits the site, drops a live GPS pin, shoots unedited photos/video, and logs notes.</p>
         </div>
-      </div>
-
-      <!-- Areas Covered -->
-      <div class="mt-12 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
-          <h4 class="font-bold text-slate-900 text-lg">Primary Coverage Areas</h4>
-          <p class="text-sm text-slate-600 mt-1">Lusaka (Ibex Hill, Meanwood, Chalala, Kabulonga, Chamba Valley, Makeni, Chongwe) • Kitwe • Ndola • Kabwe • Livingstone.</p>
-        </div>
-        <span class="shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-4 py-2 rounded-full">
-          Out-of-town? Ask for a custom travel quote
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sample Report & Anti-Bias Section -->
-  <section id="sample-report" class="max-w-6xl mx-auto px-6 py-20">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <span class="text-emerald-700 font-bold text-xs uppercase tracking-wider">Total Transparency</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2 mb-4">Why Clients Trust Our Reports</h2>
-        <p class="text-slate-600 mb-6">When money goes missing back home, it’s usually because the person building is the same person sending the photos. We separate the two completely.</p>
-        <div class="space-y-4">
-          <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">✓</div>
-            <div>
-              <h4 class="font-bold text-sm text-slate-900">No Client Details Shared With Agents</h4>
-              <p class="text-xs text-slate-600">Our local agents never receive your personal phone number, email, or budget—preventing side-deals or pressure.</p>
-            </div>
-          </div>
-          <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">✓</div>
-            <div>
-              <h4 class="font-bold text-sm text-slate-900">Unannounced "Spot Checks"</h4>
-              <p class="text-xs text-slate-600">Choose whether your builder expects us or not. Unannounced visits show true daily progress and active manpower on site.</p>
-            </div>
-          </div>
-          <div class="flex gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">✓</div>
-            <div>
-              <h4 class="font-bold text-sm text-slate-900">Raw, Unedited Proof</h4>
-              <p class="text-xs text-slate-600">Photos and videos are captured live with GPS coordinates and time metadata so old photos can never be recycled.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Visual Sample Report Box -->
-      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-700">
-        <div class="flex justify-between items-center border-b border-slate-700 pb-4 mb-5">
-          <div>
-            <div class="text-xs text-amber-400 font-bold uppercase">Sample Deliverable</div>
-            <div class="font-bold text-lg">Site Inspection Summary #ZW-104</div>
-          </div>
-          <span class="bg-emerald-600 text-xs font-bold px-3 py-1 rounded-full">Verified</span>
-        </div>
-        <div class="space-y-3 text-sm">
-          <div class="flex justify-between border-b border-slate-800 pb-2">
-            <span class="text-slate-400">Location:</span>
-            <span class="font-medium">Meanwood Kwamwena, Lusaka</span>
-          </div>
-          <div class="flex justify-between border-b border-slate-800 pb-2">
-            <span class="text-slate-400">GPS Pin:</span>
-            <span class="font-mono text-amber-300">-15.3512, 28.3941</span>
-          </div>
-          <div class="flex justify-between border-b border-slate-800 pb-2">
-            <span class="text-slate-400">Build Stage Observed:</span>
-            <span class="font-medium">Window Level / Ring Beam Prep</span>
-          </div>
-          <div class="flex justify-between border-b border-slate-800 pb-2">
-            <span class="text-slate-400">Visible Materials:</span>
-            <span class="font-medium">~180 Blocks, 14 Bags Cement</span>
-          </div>
-          <div class="flex justify-between border-b border-slate-800 pb-2">
-            <span class="text-slate-400">Media Attached:</span>
-            <span class="font-medium text-emerald-300">12 HD Photos + 95s Walkthrough Video</span>
-          </div>
-        </div>
-        <div class="mt-5 p-3.5 bg-slate-800 rounded-xl text-xs text-slate-300 italic">
-          "Notes: Plot beacons on the north and west corners are intact. 3 workers were actively laying blocks during the unannounced 11:20 AM visit."
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 bg-[#3f8f18] text-white font-black rounded-xl flex items-center justify-center mb-4">4</div>
+          <h3 class="font-bold text-lg text-[#232645] mb-2">WhatsApp Report</h3>
+          <p class="text-sm text-slate-600">We audit the proof first, then send your clean, private report straight to your WhatsApp.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Pricing Cards -->
-  <section id="pricing" class="bg-emerald-950 text-white py-20">
+  <section id="pricing" class="bg-[#232645] text-white py-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">Transparent GBP Pricing</span>
+        <span class="text-[#7ae048] font-bold text-xs uppercase tracking-wider">Transparent GBP Pricing</span>
         <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Choose Your Inspection Package</h2>
-        <p class="text-emerald-200 mt-3">No subscriptions required for one-off checks. Pay only after we confirm your area is covered.</p>
+        <p class="text-slate-300 mt-3">Pay only after we confirm an agent covers your exact location.</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
         <div class="bg-white text-slate-900 p-8 rounded-2xl shadow-lg">
-          <h3 class="text-xl font-bold mb-1">Plot Check</h3>
-          <p class="text-xs text-slate-500 mb-4">Ideal for vacant land & pre-purchase checks</p>
-          <p class="text-4xl font-extrabold text-emerald-900 mb-6">£39 <span class="text-sm font-normal text-slate-500">/ visit</span></p>
+          <h3 class="text-xl font-bold text-[#232645] mb-1">Plot Check</h3>
+          <p class="text-xs text-slate-500 mb-4">Bare land, slabs & pre-purchase checks</p>
+          <p class="text-4xl font-extrabold text-[#232645] mb-6">£39 <span class="text-sm font-normal text-slate-500">/ visit</span></p>
           <ul class="text-sm text-slate-700 space-y-3 mb-8">
             <li>✓ Live GPS pin from the plot</li>
             <li>✓ 10 timestamped photos (all angles)</li>
@@ -308,28 +261,28 @@
             <li>✓ 60-second walkthrough video</li>
             <li>✓ Delivery within 48 hours</li>
           </ul>
-          <a href="#book" class="block text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold py-3 rounded-xl transition">Select Plot Check</a>
+          <a href="#book" class="block text-center bg-slate-100 hover:bg-slate-200 text-[#232645] font-bold py-3 rounded-xl transition">Select Plot Check</a>
         </div>
 
-        <div class="bg-emerald-900 text-white p-8 rounded-2xl shadow-2xl border-2 border-amber-400 relative transform md:-translate-y-2">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-emerald-950 text-xs font-black uppercase px-3 py-1 rounded-full">Most Popular</span>
-          <h3 class="text-xl font-bold mb-1 mt-2">Construction Watch</h3>
-          <p class="text-xs text-emerald-200 mb-4">Ideal before releasing stage payments</p>
-          <p class="text-4xl font-extrabold text-white mb-6">£65 <span class="text-sm font-normal text-emerald-200">/ visit</span></p>
-          <ul class="text-sm text-emerald-50 space-y-3 mb-8">
+        <div class="bg-[#3f8f18] text-white p-8 rounded-2xl shadow-2xl border-2 border-white/30 relative transform md:-translate-y-2">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#232645] text-xs font-black uppercase px-3 py-1 rounded-full">Most Popular</span>
+          <h3 class="text-xl font-bold mb-1 mt-2">Build / Farm Watch</h3>
+          <p class="text-xs text-green-100 mb-4">Houses, renovations, dams & farm projects</p>
+          <p class="text-4xl font-extrabold text-white mb-6">£65 <span class="text-sm font-normal text-green-100">/ visit</span></p>
+          <ul class="text-sm text-white space-y-3 mb-8">
             <li>✓ Everything in Plot Check</li>
             <li>✓ Full exterior & interior video tour</li>
             <li>✓ Visible materials count & notes</li>
             <li>✓ Clean PDF summary report</li>
             <li>✓ Option for unannounced visit</li>
           </ul>
-          <a href="#book" class="block text-center bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold py-3 rounded-xl transition">Select Construction Watch</a>
+          <a href="#book" class="block text-center bg-[#232645] hover:bg-[#1b1e38] text-white font-bold py-3 rounded-xl transition">Select Build / Farm Watch</a>
         </div>
 
         <div class="bg-white text-slate-900 p-8 rounded-2xl shadow-lg">
-          <h3 class="text-xl font-bold mb-1">Monthly Build Plan</h3>
-          <p class="text-xs text-slate-500 mb-4">Ideal for active builds needing consistency</p>
-          <p class="text-4xl font-extrabold text-emerald-900 mb-6">£115 <span class="text-sm font-normal text-slate-500">/ month</span></p>
+          <h3 class="text-xl font-bold text-[#232645] mb-1">Monthly Watch Plan</h3>
+          <p class="text-xs text-slate-500 mb-4">Active builds & remote farms</p>
+          <p class="text-4xl font-extrabold text-[#232645] mb-6">£115 <span class="text-sm font-normal text-slate-500">/ month</span></p>
           <ul class="text-sm text-slate-700 space-y-3 mb-8">
             <li>✓ 2 unannounced site visits per month</li>
             <li>✓ Stage-by-stage progress comparison</li>
@@ -337,7 +290,7 @@
             <li>✓ Direct UK WhatsApp coordination</li>
             <li>✓ Cancel or pause anytime</li>
           </ul>
-          <a href="#book" class="block text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold py-3 rounded-xl transition">Select Monthly Plan</a>
+          <a href="#book" class="block text-center bg-slate-100 hover:bg-slate-200 text-[#232645] font-bold py-3 rounded-xl transition">Select Monthly Plan</a>
         </div>
       </div>
     </div>
@@ -346,41 +299,24 @@
   <!-- FAQ Section -->
   <section id="faq" class="max-w-4xl mx-auto px-6 py-20">
     <div class="text-center mb-12">
-      <span class="text-emerald-700 font-bold text-xs uppercase tracking-wider">Got Questions?</span>
-      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Frequently Asked Questions</h2>
+      <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">Got Questions?</span>
+      <h2 class="text-3xl font-extrabold text-[#232645] mt-2">Frequently Asked Questions</h2>
     </div>
 
     <div class="space-y-4">
-      <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm group" open>
-        <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
-          Do I pay right away when I submit the form?
-          <span class="text-emerald-700 font-bold">+</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-3">No. Submitting the form is 100% free and non-binding. We first message you on WhatsApp to confirm we have an inspector covering your exact location, then send a secure GBP payment link.</p>
+      <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm" open>
+        <summary class="font-bold text-[#232645] cursor-pointer">Do I pay right away when I submit the form?</summary>
+        <p class="text-sm text-slate-600 mt-3">No. Submitting the form is free and non-binding. We first confirm on WhatsApp that we have a vetted agent covering your area, then send a secure GBP payment link.</p>
       </details>
 
       <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
-          Will my builder or family know you visited?
-          <span class="text-emerald-700 font-bold">+</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-3">Only if you want them to. If the plot is open or fenced without a locked gate, we can perform a discreet exterior check. If entry inside a locked house/compound is needed, we can coordinate access under a simple neutral reason you choose.</p>
+        <summary class="font-bold text-[#232645] cursor-pointer">How do you make sure inspectors don't take bribes or collude?</summary>
+        <p class="text-sm text-slate-600 mt-3">Inspectors never receive your personal phone number, email, or project budget. Every visit requires a live GPS pin and unedited video, and we do not pay the inspector until our UK team audits and approves the full report.</p>
       </details>
 
       <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
-          Do you provide structural engineering or legal title deeds verification?
-          <span class="text-emerald-700 font-bold">+</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-3">No. ZedWatch provides independent <strong>visual verification and ground-level media reporting</strong>. For legal title deeds checks or structural sign-offs, always consult a registered Zambian lawyer or certified engineer.</p>
-      </details>
-
-      <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
-          What if my plot is outside Lusaka?
-          <span class="text-emerald-700 font-bold">+</span>
-        </summary>
-        <p class="text-sm text-slate-600 mt-3">We cover Kitwe, Ndola, Kabwe, and Livingstone directly, and can arrange inspections in smaller towns or along the Great North Road with a small transparent transport surcharge agreed upfront.</p>
+        <summary class="font-bold text-[#232645] cursor-pointer">Can you inspect rural farms or plots outside Lusaka?</summary>
+        <p class="text-sm text-slate-600 mt-3">Yes. Alongside Lusaka, Kitwe, Ndola, Kabwe, and Livingstone, we arrange checks along the Great North Road and rural farming blocks with a small transparent transport surcharge agreed upfront.</p>
       </details>
     </div>
   </section>
@@ -390,44 +326,44 @@
     <div class="max-w-2xl mx-auto px-6">
       <div class="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-slate-200">
         <div class="text-center mb-8">
-          <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase px-3 py-1 rounded-full mb-3">Free Availability Check</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Request an Inspection</h2>
+          <span class="inline-block bg-[#3f8f18]/10 text-[#3f8f18] text-xs font-bold uppercase px-3 py-1 rounded-full mb-3">Free Availability Check</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#232645]">Book Menso Eyes</h2>
           <p class="text-sm text-slate-600 mt-2">No payment taken right now. We’ll confirm coverage for your area and reply on WhatsApp.</p>
         </div>
 
         <form action="https://formspree.io/f/xqpbyald" method="POST" class="space-y-4">
           <div>
             <label class="block text-sm font-semibold mb-1">Your Name</label>
-            <input type="text" name="name" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input type="text" name="name" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
           </div>
 
           <div class="grid md:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">WhatsApp Number (UK/Int.)</label>
-              <input type="tel" name="whatsapp" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <input type="tel" name="whatsapp" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1">City / Area in Zambia</label>
-              <input type="text" name="location" required placeholder="e.g. Meanwood, Lusaka" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <input type="text" name="location" required placeholder="e.g. Meanwood, Lusaka / Chisamba Farm" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
             </div>
           </div>
 
           <div>
             <label class="block text-sm font-semibold mb-1">Package</label>
-            <select name="package" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <select name="package" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-[#3f8f18]">
               <option>Plot Check (£39)</option>
-              <option>Construction Watch (£65)</option>
-              <option>Monthly Build Plan (£115/mo)</option>
-              <option>Custom Errand / Commercial Check</option>
+              <option>Build / Farm Watch (£65)</option>
+              <option>Monthly Watch Plan (£115/mo)</option>
+              <option>Custom Drone / Rural Farm Check</option>
             </select>
           </div>
 
           <div>
             <label class="block text-sm font-semibold mb-1">What should we inspect or verify?</label>
-            <textarea name="details" rows="4" required placeholder="e.g. Check if roofing sheets are installed, confirm plot boundary beacons are intact, note any materials on site..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            <textarea name="details" rows="4" required placeholder="e.g. Check if roofing sheets are installed, confirm dam liner condition, count visible blocks/cement..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]"></textarea>
           </div>
 
-          <button type="submit" class="w-full bg-emerald-800 text-white font-bold py-3.5 rounded-xl hover:bg-emerald-700 transition shadow-md">
+          <button type="submit" class="w-full bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-3.5 rounded-xl transition shadow-md">
             Submit Inspection Request
           </button>
           <p class="text-xs text-center text-slate-500 mt-3">Your project details are kept 100% private and never shared with third parties.</p>
@@ -437,12 +373,12 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-emerald-950 text-emerald-200 py-10 px-6 text-center text-xs">
+  <footer class="bg-[#232645] text-slate-300 py-10 px-6 text-center text-xs">
     <div class="max-w-5xl mx-auto">
-      <div class="text-white font-bold text-base mb-2">ZedWatch <span class="text-amber-400">UK → ZM</span></div>
-      <p class="mb-4">Independent Site Inspections & Project Verification Across Zambia.</p>
-      <p class="text-emerald-400/80">
-        © 2026 ZedWatch Verification Services. Independent visual reporting only—not a legal, title-deed, or structural engineering certification.
+      <div class="text-white font-black text-lg mb-1">Menso <span class="text-[#7ae048] font-semibold text-sm">by Zinggati</span></div>
+      <p class="text-slate-400 mb-4">menso.zinggati.com • Independent Eyes on the Ground Across Zambia</p>
+      <p class="text-slate-500">
+        © 2026 Zinggati Verification Services. Independent visual reporting only—not a legal, title-deed, or structural engineering certification.
       </p>
     </div>
   </footer>
