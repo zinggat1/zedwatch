@@ -2,393 +2,169 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Menso by Zinggati | Independent Eyes on Anything in Zambia</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { padding-bottom: 5.5rem; }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
-  <!-- Sticky Navigation with Custom Menso Eye Logo -->
-  <header class="bg-[#232645] text-white py-4 px-6 sticky top-0 z-50 shadow-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto flex justify-between items-center">
-      <a href="#" class="flex items-center gap-3 group">
-        <!-- Custom SVG Eye Logo ("Menso") -->
-        <div class="w-10 h-10 rounded-xl bg-[#3f8f18] flex items-center justify-center shadow-inner">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+  <!-- Top App Header -->
+  <header class="bg-[#232645] text-white px-4 py-3.5 sticky top-0 z-50 shadow-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <button onclick="switchTab('explore')" class="flex items-center gap-2.5 text-left">
+        <div class="w-9 h-9 rounded-xl bg-[#3f8f18] flex items-center justify-center shadow-inner shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
             <circle cx="12" cy="12" r="3" fill="white"/>
             <circle cx="12" cy="12" r="1.2" fill="#232645"/>
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="text-xl font-black tracking-tight flex items-baseline gap-1.5">
+          <div class="text-lg font-black tracking-tight flex items-baseline gap-1">
             <span>Menso</span>
-            <span class="text-xs font-semibold text-[#7ae048] tracking-normal">by Zinggati</span>
+            <span class="text-[11px] font-semibold text-[#7ae048]">by Zinggati</span>
           </div>
           <div class="text-[10px] text-slate-300 uppercase tracking-widest">Eyes on Anything • ZM</div>
         </div>
-      </a>
+      </button>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
-        <a href="#examples" class="hover:text-[#7ae048] transition">Examples</a>
-        <a href="#how-it-works" class="hover:text-[#7ae048] transition">How It Works</a>
-        <a href="#pricing" class="hover:text-[#7ae048] transition">Pricing</a>
-        <a href="#faq" class="hover:text-[#7ae048] transition">FAQ</a>
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
+        <button onclick="switchTab('explore')" data-nav="explore" class="nav-btn px-3 py-1.5 rounded-lg bg-white/15 text-white">Explore</button>
+        <button onclick="switchTab('brief')" data-nav="brief" class="nav-btn px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10">New Brief</button>
+        <button onclick="switchTab('track')" data-nav="track" class="nav-btn px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10">Track Job</button>
+        <button onclick="switchTab('pricing')" data-nav="pricing" class="nav-btn px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10">Pricing & Pay</button>
       </nav>
-      <a href="#book" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-4 py-2 rounded-lg text-sm transition shadow">
-        Send a Request
-      </a>
+
+      <button onclick="switchTab('brief')" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-3.5 py-2 rounded-xl text-xs transition shadow">
+        + New Brief
+      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative bg-[#232645] text-white overflow-hidden">
-    <img
-      src="hero-drone.jpg"
-      alt="Aerial view of roadside area and farmland in Zambia"
-      class="absolute inset-0 w-full h-full object-cover opacity-35"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-[#232645]/95 via-[#232645]/80 to-[#232645]/45"></div>
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-10">
 
-    <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7">
-        <span class="inline-flex items-center gap-2 bg-[#3f8f18]/30 text-[#9df070] border border-[#3f8f18]/60 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
-          <span>●</span> menso.zinggati.com • UK → Zambia
-        </span>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-          Need Eyes on Anything in Zambia? We’ll Go Look.
-        </h1>
-        <p class="text-lg text-slate-200 max-w-xl mb-8 leading-relaxed">
-          <em>"Menso"</em> means eyes. Don’t limit yourself to a menu—if it exists in Zambia and you can’t be there in person, we dispatch a vetted local agent to check it, verify it, and send <strong class="text-white">GPS-pinned proof, video, and honest notes</strong> to your WhatsApp.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#book" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
-            Request Any Check — From £39
-          </a>
-          <a href="#examples" class="bg-white/10 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/20 transition">
-            See What People Ask For
-          </a>
-        </div>
-        <div class="mt-8 flex flex-wrap gap-6 text-xs text-slate-200 font-medium">
-          <span>✓ Open to Custom Requests</span>
-          <span>✓ Live GPS & Time Proof</span>
-          <span>✓ No Pay Until Audited</span>
-        </div>
-      </div>
-
-      <!-- Hero Visual Card -->
-      <div class="md:col-span-5 hidden md:block">
-        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-          <img
-            src="farm-aerial.jpg"
-            alt="Aerial view of rural compound and land in Zambia"
-            class="w-full h-56 object-cover"
-          />
-          <div class="p-5">
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2.5 py-0.5 rounded-full">Any Task • Any Town</span>
-              <span class="text-xs text-slate-500">48hr Turnaround</span>
-            </div>
-            <h3 class="font-bold text-[#232645] mb-1">Beyond Property Checklists</h3>
-            <p class="text-xs text-slate-600 mb-3">Farms, plots, cars, shops, suppliers, documents, schools, events, or one-off errands.</p>
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
-              <span class="font-semibold text-[#232645]">Delivered to UK WhatsApp</span>
-              <span class="text-[#3f8f18] font-bold">GPS Verified</span>
-            </div>
+    <!-- ================= TAB 1: EXPLORE ================= -->
+    <section id="tab-explore" class="tab-panel active space-y-6">
+      <div class="relative rounded-3xl overflow-hidden bg-[#232645] text-white shadow-lg">
+        <img src="hero-drone.jpg" alt="Aerial view in Zambia" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#232645] via-[#232645]/80 to-[#3f8f18]/30"></div>
+        <div class="relative p-6 md:p-10">
+          <span class="inline-flex items-center gap-1.5 bg-[#3f8f18]/30 text-[#9df070] border border-[#3f8f18]/60 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3">
+            <span>●</span> UK → Zambia On-Demand
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight max-w-2xl mb-3">
+            Need eyes on anything in Zambia? We’ll go look.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 max-w-xl mb-5">
+            Plots, farms, cars, receipts, shops, or one-off errands. Vetted local agents capture GPS-pinned proof and video—audited before delivery.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('brief')" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-5 py-3 rounded-xl text-sm shadow transition">
+              Send a Brief — From £39
+            </button>
+            <button onclick="switchTab('track')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3 rounded-xl text-sm transition">
+              Try Job Tracker
+            </button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Trust Stats Bar -->
-  <section class="bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-      <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-[#232645]">Anything</div>
-        <div class="text-xs text-slate-500 mt-1">Scoped to Your Exact Brief</div>
-      </div>
-      <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-[#3f8f18]">100%</div>
-        <div class="text-xs text-slate-500 mt-1">GPS & Timestamp Verified</div>
-      </div>
-      <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-[#232645]">Zero</div>
-        <div class="text-xs text-slate-500 mt-1">Side-Deals or Bias</div>
-      </div>
-      <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-[#3f8f18]">GBP £</div>
-        <div class="text-xs text-slate-500 mt-1">Quoted Upfront Before Pay</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real Field Examples + Open Menu -->
-  <section id="examples" class="max-w-6xl mx-auto px-6 py-20">
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">No Rigid Categories</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-[#232645] mt-2">Examples of What Clients Have Us Look At</h2>
-      <p class="text-slate-600 mt-3">These are just starting points—your request can be as specific or unusual as you need.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-        <div class="overflow-hidden h-52">
-          <img src="hero-drone.jpg" alt="Roadside area aerial view" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        </div>
-        <div class="p-5">
-          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Example • Land & Roads</span>
-          <h3 class="font-bold text-[#232645] mt-2 mb-1">Roadside & Location Checks</h3>
-          <p class="text-xs text-slate-600">Check traffic flow, access routes, neighboring activity, or whether a listed spot actually exists.</p>
-        </div>
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterCards('all', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#232645] text-white">All</button>
+        <button onclick="filterCards('land', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Land & Roads</button>
+        <button onclick="filterCards('farms', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Farms</button>
+        <button onclick="filterCards('builds', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Builds & Equipment</button>
+        <button onclick="filterCards('wildcard', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Errands & Wildcard</button>
       </div>
 
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-        <div class="overflow-hidden h-52">
-          <img src="farm-aerial.jpg" alt="Rural site aerial view" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        </div>
-        <div class="p-5">
-          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Example • Farms & Compounds</span>
-          <h3 class="font-bold text-[#232645] mt-2 mb-1">Rural & Agricultural Audits</h3>
-          <p class="text-xs text-slate-600">Verify clearing, structures, caretakers, crops, or equipment out of town.</p>
-        </div>
+      <!-- Example Cards Grid -->
+      <div id="example-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article data-cat="land" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-slate-200 relative overflow-hidden">
+            <img src="hero-drone.jpg" alt="Roadside plot" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Land & Roads</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Roadside & Plot Frontage</h3>
+            <p class="text-xs text-slate-600">Check traffic flow, beacons, clearing, and neighboring activity.</p>
+          </div>
+        </article>
+
+        <article data-cat="farms" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-slate-200 relative overflow-hidden">
+            <img src="farm-aerial.jpg" alt="Farm aerial" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#3f8f18] text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Farms</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Rural & Farm Audits</h3>
+            <p class="text-xs text-slate-600">Verify caretakers, crops, structures, and bush clearing out of town.</p>
+          </div>
+        </article>
+
+        <article data-cat="builds" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-slate-200 relative overflow-hidden">
+            <img src="dam-liner.jpg" alt="Dam liner check" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Equipment</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Dam Liners, Solar & Installs</h3>
+            <p class="text-xs text-slate-600">Confirm installations, boreholes, tanks, or repairs match what you paid for.</p>
+          </div>
+        </article>
+
+        <article data-cat="builds" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-slate-200 relative overflow-hidden">
+            <img src="plot-slab.jpg" alt="Concrete slab" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Builds</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Slabs, Fences & Materials</h3>
+            <p class="text-xs text-slate-600">Unannounced counts of cement, blocks, steel, and active workers on site.</p>
+          </div>
+        </article>
+
+        <article data-cat="builds" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-slate-200 relative overflow-hidden">
+            <img src="interior-build.jpg" alt="Interior build" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Interiors</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Walkthroughs & Handovers</h3>
+            <p class="text-xs text-slate-600">Plastering, burglar bars, roof sheets, or tenant move-in/move-out condition.</p>
+          </div>
+        </article>
+
+        <article data-cat="wildcard" class="example-card bg-[#232645] text-white rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-[#7ae048] bg-white/10 px-2.5 py-1 rounded-full">Wildcard</span>
+            <h3 class="font-bold text-base mt-3 mb-2">Anything Else?</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Pre-buy car checks, verifying shops/sellers, market price checks, school receipts, or event attendance.</p>
+          </div>
+          <button onclick="switchTab('brief')" class="mt-4 w-full bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-2.5 rounded-xl text-xs transition">
+            Pitch Custom Task →
+          </button>
+        </article>
       </div>
+    </section>
 
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-        <div class="overflow-hidden h-52">
-          <img src="dam-liner.jpg" alt="Lined pond inspection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        </div>
-        <div class="p-5">
-          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Example • Equipment & Setup</span>
-          <h3 class="font-bold text-[#232645] mt-2 mb-1">Condition & Install Checks</h3>
-          <p class="text-xs text-slate-600">Confirm whether a liner, tank, solar rig, generator, or repair was actually fitted properly.</p>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-        <div class="overflow-hidden h-52">
-          <img src="plot-slab.jpg" alt="Concrete slab check" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        </div>
-        <div class="p-5">
-          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Example • Builds & Slabs</span>
-          <h3 class="font-bold text-[#232645] mt-2 mb-1">Progress & Material Counts</h3>
-          <p class="text-xs text-slate-600">Spot-check slabs, fences, deliveries, and active headcount before releasing the next tranche.</p>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group">
-        <div class="overflow-hidden h-52">
-          <img src="interior-build.jpg" alt="Interior room walkthrough" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        </div>
-        <div class="p-5">
-          <span class="text-[10px] font-bold uppercase text-[#3f8f18] bg-[#3f8f18]/10 px-2 py-0.5 rounded">Example • Interiors & Rentals</span>
-          <h3 class="font-bold text-[#232645] mt-2 mb-1">Walkthroughs & Handovers</h3>
-          <p class="text-xs text-slate-600">Document room conditions, tenant handovers, shops, or renovation claims.</p>
-        </div>
-      </div>
-
-      <!-- Open-Ended Wildcard Card -->
-      <div class="bg-[#232645] text-white rounded-2xl p-6 flex flex-col justify-between shadow-sm">
-        <div>
-          <span class="text-[10px] font-bold uppercase text-[#7ae048] bg-white/10 px-2 py-0.5 rounded">Wildcard</span>
-          <h3 class="font-bold text-xl mt-3 mb-2">Anything Else on Your Mind?</h3>
-          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
-            <li>• Pre-buy checks on cars, machinery, or stock</li>
-            <li>• Verifying receipts, offices, or local sellers</li>
-            <li>• Market price checks & supplier legwork</li>
-            <li>• Attending a ceremony, drop-off, or handover</li>
-          </ul>
-        </div>
-        <a href="#book" class="mt-6 inline-block text-center bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
-          Describe Your Task →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section id="how-it-works" class="bg-slate-100 py-20 border-y border-slate-200">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">Simple 4-Step Process</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-[#232645] mt-2">How Menso Works</h2>
-        <p class="text-slate-600 mt-3">Tell us the objective, we scope it, send eyes, and audit the proof before closing.</p>
-      </div>
-
-      <div class="grid md:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="w-10 h-10 bg-[#232645] text-[#7ae048] font-black rounded-xl flex items-center justify-center mb-4">1</div>
-          <h3 class="font-bold text-lg text-[#232645] mb-2">Pitch the Brief</h3>
-          <p class="text-sm text-slate-600">Write what you want looked at, where it is, and any specific questions you need answered.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="w-10 h-10 bg-[#232645] text-[#7ae048] font-black rounded-xl flex items-center justify-center mb-4">2</div>
-          <h3 class="font-bold text-lg text-[#232645] mb-2">Quote & Pay</h3>
-          <p class="text-sm text-slate-600">We confirm feasibility on WhatsApp, agree the GBP price upfront, and send a payment link.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="w-10 h-10 bg-[#232645] text-[#7ae048] font-black rounded-xl flex items-center justify-center mb-4">3</div>
-          <h3 class="font-bold text-lg text-[#232645] mb-2">Field Capture</h3>
-          <p class="text-sm text-slate-600">An independent agent goes on-site, drops a GPS pin, and captures photos, video, and notes.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="w-10 h-10 bg-[#3f8f18] text-white font-black rounded-xl flex items-center justify-center mb-4">4</div>
-          <h3 class="font-bold text-lg text-[#232645] mb-2">Audited Delivery</h3>
-          <p class="text-sm text-slate-600">We check every requirement against your brief before sending the report to your WhatsApp.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Cards -->
-  <section id="pricing" class="bg-[#232645] text-white py-20">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-[#7ae048] font-bold text-xs uppercase tracking-wider">Flexible GBP Guide Rates</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Starting Tiers (Final Quote Confirmed First)</h2>
-        <p class="text-slate-300 mt-3">Simple or multi-part tasks—we confirm exact scope and travel before you pay.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white text-slate-900 p-8 rounded-2xl shadow-lg">
-          <h3 class="text-xl font-bold text-[#232645] mb-1">Quick Look</h3>
-          <p class="text-xs text-slate-500 mb-4">Single spot, errand, or verification</p>
-          <p class="text-4xl font-extrabold text-[#232645] mb-6">From £39</p>
-          <ul class="text-sm text-slate-700 space-y-3 mb-8">
-            <li>✓ Live GPS pin & timestamped photos</li>
-            <li>✓ Short walkthrough video</li>
-            <li>✓ Direct answers to your checklist</li>
-            <li>✓ Delivered within 48 hours</li>
-          </ul>
-          <a href="#book" class="block text-center bg-slate-100 hover:bg-slate-200 text-[#232645] font-bold py-3 rounded-xl transition">Book Quick Look</a>
-        </div>
-
-        <div class="bg-[#3f8f18] text-white p-8 rounded-2xl shadow-2xl border-2 border-white/30 relative transform md:-translate-y-2">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#232645] text-xs font-black uppercase px-3 py-1 rounded-full">Most Flexible</span>
-          <h3 class="text-xl font-bold mb-1 mt-2">Deep Dive / Custom</h3>
-          <p class="text-xs text-green-100 mb-4">Multi-angle audits, sellers, farms & builds</p>
-          <p class="text-4xl font-extrabold text-white mb-6">From £65</p>
-          <ul class="text-sm text-white space-y-3 mb-8">
-            <li>✓ Everything in Quick Look</li>
-            <li>✓ Detailed counts, interviews & notes</li>
-            <li>✓ Written summary report</li>
-            <li>✓ Unannounced option where possible</li>
-          </ul>
-          <a href="#book" class="block text-center bg-[#232645] hover:bg-[#1b1e38] text-white font-bold py-3 rounded-xl transition">Request Custom Scope</a>
-        </div>
-
-        <div class="bg-white text-slate-900 p-8 rounded-2xl shadow-lg">
-          <h3 class="text-xl font-bold text-[#232645] mb-1">Ongoing Watch</h3>
-          <p class="text-xs text-slate-500 mb-4">Repeat checks across any mix of tasks</p>
-          <p class="text-4xl font-extrabold text-[#232645] mb-6">From £115<span class="text-sm font-normal text-slate-500">/mo</span></p>
-          <ul class="text-sm text-slate-700 space-y-3 mb-8">
-            <li>✓ Scheduled or surprise visits</li>
-            <li>✓ Side-by-side change tracking</li>
-            <li>✓ Priority WhatsApp coordination</li>
-            <li>✓ Pause or adjust anytime</li>
-          </ul>
-          <a href="#book" class="block text-center bg-slate-100 hover:bg-slate-200 text-[#232645] font-bold py-3 rounded-xl transition">Start Ongoing Watch</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq" class="max-w-4xl mx-auto px-6 py-20">
-    <div class="text-center mb-12">
-      <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">Got Questions?</span>
-      <h2 class="text-3xl font-extrabold text-[#232645] mt-2">Frequently Asked Questions</h2>
-    </div>
-
-    <div class="space-y-4">
-      <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm" open>
-        <summary class="font-bold text-[#232645] cursor-pointer">Do I have to pick one of the examples on the page?</summary>
-        <p class="text-sm text-slate-600 mt-3">No. Those cards just show common requests. Use the form to describe anything legal-adjacent or everyday that requires physical eyes—we’ll tell you straight away if we can take it on.</p>
-      </details>
-
-      <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <summary class="font-bold text-[#232645] cursor-pointer">How do you stop agents from cutting corners or taking bribes?</summary>
-        <p class="text-sm text-slate-600 mt-3">Agents don’t get your personal contact details or budget, must submit GPS-pinned media against your brief, and only get paid after our review approves the job.</p>
-      </details>
-
-      <details class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <summary class="font-bold text-[#232645] cursor-pointer">What can’t Menso do?</summary>
-        <p class="text-sm text-slate-600 mt-3">Anything illegal, unsafe, or requiring licensed sign-off (like formal legal title opinions, certified engineering approvals, or holding/moving client cash).</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- Booking Form Section -->
-  <section id="book" class="bg-slate-100 py-20 border-t border-slate-200">
-    <div class="max-w-2xl mx-auto px-6">
-      <div class="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-slate-200">
-        <div class="text-center mb-8">
-          <span class="inline-block bg-[#3f8f18]/10 text-[#3f8f18] text-xs font-bold uppercase px-3 py-1 rounded-full mb-3">Open Brief • No Upfront Charge</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-[#232645]">Tell Menso What to Look At</h2>
-          <p class="text-sm text-slate-600 mt-2">We’ll confirm feasibility, travel (if any), and price on WhatsApp before you pay.</p>
-        </div>
+    <!-- ================= TAB 2: NEW BRIEF ================= -->
+    <section id="tab-brief" class="tab-panel">
+      <div class="max-w-xl mx-auto bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200">
+        <span class="inline-block bg-[#3f8f18]/10 text-[#3f8f18] text-[11px] font-bold uppercase px-3 py-1 rounded-full mb-3">Step 1 • Free Scoping</span>
+        <h2 class="text-2xl font-extrabold text-[#232645] mb-1">Tell Menso What to Look At</h2>
+        <p class="text-xs text-slate-600 mb-6">No payment taken right now. We confirm feasibility on WhatsApp first, then share your Stripe or PayPal checkout.</p>
 
         <form action="https://formspree.io/f/xqpbyald" method="POST" class="space-y-4">
           <div>
-            <label class="block text-sm font-semibold mb-1">Your Name</label>
-            <input type="text" name="name" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-semibold mb-1">WhatsApp Number (UK/Int.)</label>
-              <input type="tel" name="whatsapp" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">Town / Area in Zambia</label>
-              <input type="text" name="location" required placeholder="e.g. Lusaka, Kitwe, Chisamba, highway..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-semibold mb-1">Guide Tier (Optional)</label>
-              <select name="package" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-[#3f8f18]">
-                <option>Custom / Anything Else (Quote First)</option>
-                <option>Quick Look (From £39)</option>
-                <option>Deep Dive / Custom (From £65)</option>
-                <option>Ongoing Watch (From £115/mo)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">Timing</label>
-              <select name="timing" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-[#3f8f18]">
-                <option>Flexible (Within 48–72 hrs)</option>
-                <option>Urgent / Same-day check</option>
-                <option>Scheduled date / Surprise visit</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold mb-1">What exactly do you want us to inspect, check, or verify?</label>
-            <textarea name="details" rows="4" required placeholder="Describe the item, place, person, or situation—and any red flags or specific questions you want answered..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3f8f18]"></textarea>
-          </div>
-
-          <button type="submit" class="w-full bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-3.5 rounded-xl transition shadow-md">
-            Send Request to Menso
-          </button>
-          <p class="text-xs text-center text-slate-500 mt-3">Private by default. We never share your brief or contact details with agents until scoped.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-[#232645] text-slate-300 py-10 px-6 text-center text-xs">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-white font-black text-lg mb-1">Menso <span class="text-[#7ae048] font-semibold text-sm">by Zinggati</span></div>
-      <p class="text-slate-400 mb-4">menso.zinggati.com • Independent Eyes on Anything in Zambia</p>
-      <p class="text-slate-500">
-        © 2026 Zinggati Verification Services. Independent visual reporting only—not legal, financial, or certified engineering advice.
-      </p>
-    </div>
-  </footer>
-
-</body>
-</html>
+            <label class="block text-xs font-bold text-slate-7
