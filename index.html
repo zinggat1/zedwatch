@@ -155,4 +155,341 @@
         </article>
 
         <article data-cat="builds" class="ecard bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="h-40 bg-gradient-to-br from-slate-700 to
+          <div class="h-40 bg-gradient-to-br from-slate-700 to-slate-900 relative overflow-hidden">
+            <img src="plot-slab.jpg" alt="Concrete slab" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#232645]/85 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Builds</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Slabs, Fences & Materials</h3>
+            <p class="text-xs text-slate-600">Surprise counts of cement, blocks, steel, and workers on site.</p>
+          </div>
+        </article>
+
+        <article data-cat="builds" class="ecard bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-gradient-to-br from-amber-900 to-slate-900 relative overflow-hidden">
+            <img src="interior-build.jpg" alt="Interior build" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 bg-[#232645]/85 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Interiors</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Walkthroughs & Handovers</h3>
+            <p class="text-xs text-slate-600">Plastering, burglar bars, roofs, or tenant condition checks.</p>
+          </div>
+        </article>
+
+        <article data-cat="wildcard" class="ecard bg-[#232645] text-white rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-[#7ae048] bg-white/10 px-2.5 py-1 rounded-full">Wildcard</span>
+            <h3 class="font-bold text-base mt-3 mb-2">Have Something Different?</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Pre-buy car checks, verifying sellers/shops, market prices, school receipts, or event attendance.</p>
+          </div>
+          <button onclick="switchTab('request')" class="mt-4 w-full bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-2.5 rounded-xl text-xs transition">
+            Send Custom Request →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SEND REQUEST ================= -->
+    <section id="tab-request" class="tab-panel">
+      <div class="max-w-xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200">
+        <span class="inline-block bg-[#3f8f18]/10 text-[#3f8f18] text-[11px] font-bold uppercase px-3 py-1 rounded-full mb-3">Free Scoping • No Upfront Pay</span>
+        <h2 class="text-2xl font-extrabold text-[#232645] mb-1">Send a Request</h2>
+        <p class="text-xs text-slate-600 mb-6">Tell us what you want checked in Zambia. We confirm feasibility on WhatsApp first, then share your Stripe or PayPal link.</p>
+
+        <form action="https://formspree.io/f/xqpbyald" method="POST" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+            <input type="text" name="name" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (UK/Int.)</label>
+              <input type="tel" name="whatsapp" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Town / Area in Zambia</label>
+              <input type="text" name="location" required placeholder="e.g. Lusaka, Chisamba, Kitwe" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Request Type</label>
+              <select id="packageSelect" name="package" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#3f8f18]">
+                <option>Custom / Wildcard Errand</option>
+                <option>Plot / Land Check</option>
+                <option>Build / Farm Audit</option>
+                <option>Ongoing Monthly Watch</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Timing</label>
+              <select name="timing" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#3f8f18]">
+                <option>Flexible (48–72 hrs)</option>
+                <option>Urgent / Same-day</option>
+                <option>Scheduled / Surprise visit</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">What should we look at or verify?</label>
+            <textarea name="details" rows="4" required placeholder="Describe the place, item, seller, or errand and any exact questions you need answered..." class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#3f8f18]"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-3.5 rounded-2xl text-sm fab-shadow transition active:scale-[0.99]">
+            Submit Request to Menso
+          </button>
+          <p class="text-[11px] text-center text-slate-500">Agents never receive your personal contact details or budget.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TRACK ================= -->
+    <section id="tab-track" class="tab-panel">
+      <div class="max-w-xl mx-auto space-y-4">
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+          <span class="inline-block bg-[#232645]/10 text-[#232645] text-[11px] font-bold uppercase px-3 py-1 rounded-full mb-2">Live Portal Preview</span>
+          <h2 class="text-2xl font-extrabold text-[#232645] mb-1">Track a Job</h2>
+          <p class="text-xs text-slate-600 mb-4">Enter your Job ID to view progress. Sample: <button onclick="document.getElementById('jobIdInput').value='ZW-104'; lookupJob();" class="font-mono font-bold text-[#3f8f18] underline">ZW-104</button></p>
+
+          <div class="flex gap-2">
+            <input id="jobIdInput" type="text" value="ZW-104" placeholder="e.g. ZW-104" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#3f8f18]" />
+            <button onclick="lookupJob()" class="bg-[#232645] hover:bg-[#1a1c36] text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">Check</button>
+          </div>
+        </div>
+
+        <div id="jobResult" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <div class="text-[11px] text-slate-500 uppercase font-bold">Reference #ZW-104</div>
+              <div class="font-bold text-[#232645]">Unannounced Site & Materials Check</div>
+            </div>
+            <span class="bg-[#3f8f18]/15 text-[#3f8f18] text-xs font-bold px-3 py-1 rounded-full">Delivered</span>
+          </div>
+
+          <div class="w-full bg-slate-100 rounded-full h-2 mb-5 overflow-hidden">
+            <div class="bg-[#3f8f18] h-2 rounded-full w-full"></div>
+          </div>
+
+          <ol class="relative border-l-2 border-[#3f8f18] ml-3 space-y-5 text-sm">
+            <li class="ml-5">
+              <span class="absolute -left-2.5 w-4 h-4 rounded-full bg-[#3f8f18] border-2 border-white"></span>
+              <div class="font-bold text-[#232645]">Request Scoped & Paid</div>
+              <div class="text-xs text-slate-500">Confirmed GBP payment • Client details kept private</div>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 w-4 h-4 rounded-full bg-[#3f8f18] border-2 border-white"></span>
+              <div class="font-bold text-[#232645]">Agent Dispatched</div>
+              <div class="text-xs text-slate-500">Assigned vetted field agent (payout locked until audit)</div>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 w-4 h-4 rounded-full bg-[#3f8f18] border-2 border-white"></span>
+              <div class="font-bold text-[#232645]">On-Site GPS Capture</div>
+              <div class="text-xs text-slate-500 font-mono">-15.3512, 28.3941 • 12 HD photos + 95s video</div>
+            </li>
+            <li class="ml-5">
+              <span class="absolute -left-2.5 w-4 h-4 rounded-full bg-[#3f8f18] border-2 border-white"></span>
+              <div class="font-bold text-[#232645]">UK Audit Passed & Sent</div>
+              <div class="text-xs text-slate-500">Report delivered to client WhatsApp</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAY / PRICING ================= -->
+    <section id="tab-pay" class="tab-panel space-y-6">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">Flexible GBP Guide Rates</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#232645] mt-1">Simple Pricing, Direct Checkout</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Once your brief is confirmed on WhatsApp, pay securely via Stripe or PayPal.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-[#232645]">Quick Look</h3>
+            <p class="text-xs text-slate-500 mb-3">Single spot, errand, or verification</p>
+            <div class="text-3xl font-black text-[#232645] mb-4">From £39</div>
+            <ul class="text-xs text-slate-700 space-y-2 mb-6">
+              <li>✓ Live GPS pin & timestamped photos</li>
+              <li>✓ Short walkthrough video</li>
+              <li>✓ Answers within 48 hrs</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <a href="https://buy.stripe.com/aFa5kEbjsh2zay31OV7Zu00" target="_blank" rel="noopener" class="block text-center bg-[#232645] hover:bg-[#1a1c36] text-white font-bold py-2.5 rounded-xl text-xs transition">Pay with Stripe (Card)</a>
+            <a href="https://www.paypal.com/ncp/payment/9437KH99WTKMG" target="_blank" rel="noopener" class="block text-center bg-slate-100 hover:bg-slate-200 text-[#232645] font-bold py-2.5 rounded-xl text-xs transition">Pay with PayPal</a>
+          </div>
+        </div>
+
+        <div class="bg-[#232645] text-white p-6 rounded-3xl shadow-lg border-2 border-[#3f8f18] flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-[#3f8f18] text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-2">Most Flexible</span>
+            <h3 class="text-lg font-bold">Deep Dive / Custom</h3>
+            <p class="text-xs text-slate-300 mb-3">Farms, builds, sellers, multi-angle audits</p>
+            <div class="text-3xl font-black text-white mb-4">From £65</div>
+            <ul class="text-xs text-slate-200 space-y-2 mb-6">
+              <li>✓ Everything in Quick Look</li>
+              <li>✓ Material counts & written summary</li>
+              <li>✓ Unannounced visit option</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <a href="https://buy.stripe.com/aFa5kEbjsh2zay31OV7Zu00" target="_blank" rel="noopener" class="block text-center bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-2.5 rounded-xl text-xs transition">Pay with Stripe (Card)</a>
+            <a href="https://www.paypal.com/ncp/payment/9437KH99WTKMG" target="_blank" rel="noopener" class="block text-center bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 rounded-xl text-xs transition">Pay with PayPal</a>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-[#232645]">Ongoing Watch</h3>
+            <p class="text-xs text-slate-500 mb-3">Repeat checks across any mix of tasks</p>
+            <div class="text-3xl font-black text-[#232645] mb-4">From £115<span class="text-sm font-normal text-slate-500">/mo</span></div>
+            <ul class="text-xs text-slate-700 space-y-2 mb-6">
+              <li>✓ Scheduled or surprise visits</li>
+              <li>✓ Side-by-side progress tracking</li>
+              <li>✓ Priority WhatsApp support</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <a href="https://buy.stripe.com/aFa5kEbjsh2zay31OV7Zu00" target="_blank" rel="noopener" class="block text-center bg-[#232645] hover:bg-[#1a1c36] text-white font-bold py-2.5 rounded-xl text-xs transition">Pay with Stripe (Card)</a>
+            <a href="https://www.paypal.com/ncp/payment/9437KH99WTKMG" target="_blank" rel="noopener" class="block text-center bg-slate-100 hover:bg-slate-200 text-[#232645] font-bold py-2.5 rounded-xl text-xs transition">Pay with PayPal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST & FAQ ================= -->
+    <section id="tab-faq" class="tab-panel">
+      <div class="max-w-xl mx-auto space-y-3">
+        <div class="mb-4">
+          <span class="text-[#3f8f18] font-bold text-xs uppercase tracking-wider">How We Protect You</span>
+          <h2 class="text-2xl font-extrabold text-[#232645] mt-1">Trust & FAQ</h2>
+        </div>
+
+        <details class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm" open>
+          <summary class="font-bold text-sm text-[#232645] cursor-pointer">How do you prevent agents from cutting corners or taking bribes?</summary>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Inspectors never get your phone number, name, or budget. Every job requires a live GPS pin, timestamped photos, and unedited video—and agents are only paid after our UK audit approves the report.</p>
+        </details>
+
+        <details class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <summary class="font-bold text-sm text-[#232645] cursor-pointer">Do I pay before submitting the form?</summary>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">No. Sending a request is completely free. We confirm coverage and price on WhatsApp first, then you pay via Stripe or PayPal.</p>
+        </details>
+
+        <details class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <summary class="font-bold text-sm text-[#232645] cursor-pointer">What can’t Menso do?</summary>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Anything illegal, unsafe, or requiring licensed sign-off (like formal legal title deeds opinions, certified structural engineering approvals, or holding/moving client cash).</p>
+        </details>
+
+        <div class="bg-[#232645] text-white rounded-2xl p-5 text-center mt-4">
+          <p class="text-xs text-slate-300 mb-3">Ready to put trusted eyes on the ground?</p>
+          <button onclick="switchTab('request')" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-6 py-2.5 rounded-xl text-xs transition">+ Send Request Now</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Mobile App Dock (5 Slots with Raised Center Button) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3 pb-3 pointer-events-none">
+    <div class="pointer-events-auto max-w-md mx-auto bg-white/95 backdrop-blur border border-slate-200/90 rounded-3xl shadow-[0_8px_30px_rgba(35,38,69,0.16)] px-2 h-16 grid grid-cols-5 items-center relative">
+
+      <button onclick="switchTab('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[#3f8f18]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+
+      <button onclick="switchTab('track')" data-mnav="track" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="text-[10px] font-semibold">Track</span>
+      </button>
+
+      <!-- Raised Center Action Button -->
+      <div class="flex flex-col items-center justify-center -mt-7">
+        <button onclick="switchTab('request')" class="w-14 h-14 rounded-full bg-[#3f8f18] hover:bg-[#4da920] text-white flex items-center justify-center fab-shadow border-4 border-white active:scale-95 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span class="text-[10px] font-extrabold text-[#232645] mt-0.5">Request</span>
+      </div>
+
+      <button onclick="switchTab('pay')" data-mnav="pay" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M2 10h20"/></svg>
+        <span class="text-[10px] font-semibold">Pay</span>
+      </button>
+
+      <button onclick="switchTab('faq')" data-mnav="faq" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-semibold">FAQ</span>
+      </button>
+
+    </div>
+  </nav>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + name);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.dnav-btn').forEach(b => {
+        const active = b.dataset.dnav === name;
+        b.classList.toggle('bg-white/15', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-slate-200', !active);
+      });
+
+      document.querySelectorAll('.mnav-btn').forEach(b => {
+        const active = b.dataset.mnav === name;
+        b.classList.toggle('text-[#3f8f18]', active);
+        b.classList.toggle('text-slate-500', !active);
+        const label = b.querySelector('span');
+        if (label) {
+          label.classList.toggle('font-bold', active);
+          label.classList.toggle('font-semibold', !active);
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startPreset(label) {
+      const sel = document.getElementById('packageSelect');
+      if (sel) {
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].text.includes(label.split(' ')[0])) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      switchTab('request');
+    }
+
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.fpill').forEach(p => {
+        p.className = 'fpill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700';
+      });
+      btn.className = 'fpill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#232645] text-white';
+
+      document.querySelectorAll('.ecard').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    function lookupJob() {
+      const id = (document.getElementById('jobIdInput').value || '').trim().toUpperCase();
+      const box = document.getElementById('jobResult');
+      if (id === 'ZW-104') {
+        box.classList.remove('opacity-50');
+      } else {
+        box.classList.add('opacity-50');
+        alert('Demo mode: try ZW-104 to preview a completed job report.');
+      }
+    }
+  </script>
+</body>
+</html>
