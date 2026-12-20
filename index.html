@@ -76,26 +76,26 @@
       <p class="text-sm text-slate-600 mb-6">No payment taken right now. We’ll confirm coverage for your area and send your secure GBP payment link on WhatsApp.</p>
 
       <!-- Replace action URL with your free Formspree endpoint when ready to go live -->
-      <form onsubmit="event.preventDefault(); document.getElementById('successMsg').classList.remove('hidden');" class="space-y-4">
+      <form action="PASTE_YOUR_FORMSPREE_URL_HERE" method="POST" class="space-y-4">
         <div>
           <label class="block text-sm font-semibold mb-1">Your Name</label>
-          <input type="text" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <input type="text" name="name" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-semibold mb-1">WhatsApp Number (UK/Int.)</label>
-            <input type="tel" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input type="tel" name="whatsapp" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">City / Area in Zambia</label>
-            <input type="text" required placeholder="e.g. Meanwood, Lusaka" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input type="text" name="location" required placeholder="e.g. Meanwood, Lusaka" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
         </div>
 
         <div>
           <label class="block text-sm font-semibold mb-1">Package</label>
-          <select class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <select name="package" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
             <option>Plot Check (£39)</option>
             <option>Construction Watch (£65)</option>
             <option>Monthly Build Plan (£115/mo)</option>
@@ -104,16 +104,12 @@
 
         <div>
           <label class="block text-sm font-semibold mb-1">What should we inspect or verify?</label>
-          <textarea rows="3" required placeholder="e.g. Check if roofing sheets are installed, confirm plot boundary beacons are intact..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+          <textarea name="details" rows="3" required placeholder="e.g. Check if roofing sheets are installed, confirm plot boundary beacons are intact..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
         </div>
 
         <button type="submit" class="w-full bg-emerald-800 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition">
           Submit Inspection Request
         </button>
-
-        <div id="successMsg" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-sm">
-          ✅ Request received! We'll message you on WhatsApp within a few hours to confirm area availability and send your payment link.
-        </div>
       </form>
     </div>
   </section>
