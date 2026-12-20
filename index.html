@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZedWatch | Verified Site Inspections in Zambia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+  <!-- Header -->
+  <header class="bg-emerald-900 text-white py-5 px-6 shadow-md">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div class="text-xl font-bold tracking-wide">ZedWatch <span class="text-amber-400">UK → ZM</span></div>
+      <a href="#book" class="bg-amber-400 text-emerald-950 font-semibold px-4 py-2 rounded-lg text-sm hover:bg-amber-300 transition">Book Inspection</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-6 py-16 text-center">
+    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase px-3 py-1 rounded-full mb-4">For Zambians Living Abroad</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+      Know What’s Really Happening<br class="hidden md:block"/> On Your Project Back Home.
+    </h1>
+    <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+      Independent, GPS-pinned photo & video inspections for plots, house builds, and errands in Lusaka, Kitwe, and Ndola—delivered straight to your WhatsApp within 48 hours.
+    </p>
+    <a href="#book" class="inline-block bg-emerald-800 text-white font-semibold px-8 py-3.5 rounded-xl shadow hover:bg-emerald-700 transition">
+      Request a Site Visit — From £39
+    </a>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="max-w-5xl mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold mb-1">Plot Check</h3>
+        <p class="text-3xl font-extrabold text-emerald-800 mb-3">£39 <span class="text-sm font-normal text-slate-500">/ visit</span></p>
+        <ul class="text-sm text-slate-600 space-y-2 mb-4">
+          <li>✓ Live GPS pin from the plot</li>
+          <li>✓ 10 timestamped photos (all angles)</li>
+          <li>✓ Check for encroachment / beacons</li>
+          <li>✓ 60-second walkthrough video</li>
+        </ul>
+      </div>
+
+      <div class="bg-emerald-900 text-white p-6 rounded-2xl shadow-lg border-2 border-amber-400">
+        <span class="text-xs font-bold uppercase text-amber-400">Most Popular</span>
+        <h3 class="text-lg font-bold mb-1">Construction Watch</h3>
+        <p class="text-3xl font-extrabold text-white mb-3">£65 <span class="text-sm font-normal text-emerald-200">/ visit</span></p>
+        <ul class="text-sm text-emerald-100 space-y-2 mb-4">
+          <li>✓ Everything in Plot Check</li>
+          <li>✓ Full exterior & interior video tour</li>
+          <li>✓ Materials count & progress notes</li>
+          <li>✓ Short PDF summary report</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold mb-1">Monthly Build Plan</h3>
+        <p class="text-3xl font-extrabold text-emerald-800 mb-3">£115 <span class="text-sm font-normal text-slate-500">/ month</span></p>
+        <ul class="text-sm text-slate-600 space-y-2 mb-4">
+          <li>✓ 2 unannounced site visits per month</li>
+          <li>✓ Stage-by-stage progress comparison</li>
+          <li>✓ Dedicated UK WhatsApp support</li>
+          <li>✓ Priority 24-hour report turnaround</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="book" class="max-w-2xl mx-auto px-6 py-16">
+    <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+      <h2 class="text-2xl font-bold mb-2">Request an Inspection</h2>
+      <p class="text-sm text-slate-600 mb-6">No payment taken right now. We’ll confirm coverage for your area and send your secure GBP payment link on WhatsApp.</p>
+
+      <!-- Replace action URL with your free Formspree endpoint when ready to go live -->
+      <form onsubmit="event.preventDefault(); document.getElementById('successMsg').classList.remove('hidden');" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Your Name</label>
+          <input type="text" required placeholder="e.g. Mutale Banda" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1">WhatsApp Number (UK/Int.)</label>
+            <input type="tel" required placeholder="+44 7700 900000" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">City / Area in Zambia</label>
+            <input type="text" required placeholder="e.g. Meanwood, Lusaka" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">Package</label>
+          <select class="w-full border border-slate-300 rounded-lg px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option>Plot Check (£39)</option>
+            <option>Construction Watch (£65)</option>
+            <option>Monthly Build Plan (£115/mo)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">What should we inspect or verify?</label>
+          <textarea rows="3" required placeholder="e.g. Check if roofing sheets are installed, confirm plot boundary beacons are intact..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-800 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition">
+          Submit Inspection Request
+        </button>
+
+        <div id="successMsg" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-sm">
+          ✅ Request received! We'll message you on WhatsApp within a few hours to confirm area availability and send your payment link.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-slate-500 pb-10">
+    © 2026 ZedWatch Verification Services. Independent reporting only—not a legal or structural engineering certification.
+  </footer>
+
+</body>
+</html>
