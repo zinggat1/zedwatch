@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Menso by Zinggati | Independent Eyes on Anything in Zambia</title>
+  <title>Menso by Zinggati | Eyes on Anything in Zambia</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { padding-bottom: 5.5rem; }
-    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    :root { --navy: #232645; --green: #3f8f18; --lime: #7ae048; }
+    body { padding-bottom: 6.2rem; -webkit-tap-highlight-color: transparent; }
+    @media (min-width: 768px) { body { padding-bottom: 2rem; } }
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-panel.active { display: block; animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fab-shadow { box-shadow: 0 8px 20px rgba(63, 143, 24, 0.45); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased">
 
-  <!-- Top App Header -->
-  <header class="bg-[#232645] text-white px-4 py-3.5 sticky top-0 z-50 shadow-md border-b border-white/10">
-    <div class="max-w-5xl mx-auto flex items-center justify-between">
-      <button onclick="switchTab('explore')" class="flex items-center gap-2.5 text-left">
+  <!-- App Top Bar -->
+  <header class="bg-[#232645] text-white sticky top-0 z-40 border-b border-white/10 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left">
         <div class="w-9 h-9 rounded-xl bg-[#3f8f18] flex items-center justify-center shadow-inner shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
@@ -28,143 +33,126 @@
             <circle cx="12" cy="12" r="1.2" fill="#232645"/>
           </svg>
         </div>
-        <div class="leading-tight">
+        <div class="leading-none">
           <div class="text-lg font-black tracking-tight flex items-baseline gap-1">
             <span>Menso</span>
             <span class="text-[11px] font-semibold text-[#7ae048]">by Zinggati</span>
           </div>
-          <div class="text-[10px] text-slate-300 uppercase tracking-widest">Eyes on Anything • ZM</div>
+          <div class="text-[10px] text-slate-300 uppercase tracking-widest mt-0.5">Eyes on Anything • ZM</div>
         </div>
       </button>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
-        <button onclick="switchTab('explore')" data-nav="explore" class="nav-btn px-3 py-1.5 rounded-lg bg-white/15 text-white">Explore</button>
-        <button onclick="switchTab('brief')" data-nav="brief" class="nav-btn px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10">New Brief</button>
-        <button onclick="switchTab('track')" data-nav="track" class="nav-btn px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10">Track Job</button>
-        <button onclick="switchTab('pricing')" data-nav="pricing" class="nav-btn px-3 py-1.5 rounded-lg text-slate-200 hover:bg-white/10">Pricing & Pay</button>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium">
+        <button onclick="switchTab('home')" data-dnav="home" class="dnav-btn px-3.5 py-2 rounded-xl bg-white/15 text-white transition">Home</button>
+        <button onclick="switchTab('track')" data-dnav="track" class="dnav-btn px-3.5 py-2 rounded-xl text-slate-200 hover:bg-white/10 transition">Track</button>
+        <button onclick="switchTab('pay')" data-dnav="pay" class="dnav-btn px-3.5 py-2 rounded-xl text-slate-200 hover:bg-white/10 transition">Pay</button>
+        <button onclick="switchTab('faq')" data-dnav="faq" class="dnav-btn px-3.5 py-2 rounded-xl text-slate-200 hover:bg-white/10 transition">Trust & FAQ</button>
+        <button onclick="switchTab('request')" class="ml-2 bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+          + Send Request
+        </button>
       </nav>
 
-      <button onclick="switchTab('brief')" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-3.5 py-2 rounded-xl text-xs transition shadow">
-        + New Brief
-      </button>
+      <!-- Mobile Status Pill -->
+      <span class="md:hidden inline-flex items-center gap-1.5 bg-white/10 text-[10px] font-semibold px-2.5 py-1 rounded-full text-[#9df070]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7ae048] animate-pulse"></span> UK → ZM Live
+      </span>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-5 pb-10">
+  <!-- Main App Viewport -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-6">
 
-    <!-- ================= TAB 1: EXPLORE ================= -->
-    <section id="tab-explore" class="tab-panel active space-y-6">
-      <div class="relative rounded-3xl overflow-hidden bg-[#232645] text-white shadow-lg">
+    <!-- ================= HOME / EXPLORE ================= -->
+    <section id="tab-home" class="tab-panel active space-y-6">
+
+      <!-- Hero Card -->
+      <div class="relative rounded-3xl overflow-hidden bg-[#232645] text-white shadow-xl">
         <img src="hero-drone.jpg" alt="Aerial view in Zambia" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35" />
-        <div class="absolute inset-0 bg-gradient-to-tr from-[#232645] via-[#232645]/80 to-[#3f8f18]/30"></div>
-        <div class="relative p-6 md:p-10">
-          <span class="inline-flex items-center gap-1.5 bg-[#3f8f18]/30 text-[#9df070] border border-[#3f8f18]/60 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3">
-            <span>●</span> UK → Zambia On-Demand
-          </span>
+        <div class="absolute inset-0 bg-gradient-to-br from-[#232645]/95 via-[#232645]/80 to-[#3f8f18]/35"></div>
+        <div class="relative p-6 sm:p-10">
+          <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-[#9df070] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+            <span>👁</span> Independent Ground Verification
+          </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight max-w-2xl mb-3">
-            Need eyes on anything in Zambia? We’ll go look.
+            Anything in Zambia you need eyes on—just send a request.
           </h1>
-          <p class="text-sm sm:text-base text-slate-200 max-w-xl mb-5">
-            Plots, farms, cars, receipts, shops, or one-off errands. Vetted local agents capture GPS-pinned proof and video—audited before delivery.
+          <p class="text-sm sm:text-base text-slate-200 max-w-xl mb-6 leading-relaxed">
+            No rigid menus. Plots, farms, cars, receipts, shops, or one-off errands. Vetted local agents capture <strong class="text-white">GPS-pinned proof and video</strong>, audited in the UK before it reaches your WhatsApp.
           </p>
           <div class="flex flex-wrap gap-3">
-            <button onclick="switchTab('brief')" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-5 py-3 rounded-xl text-sm shadow transition">
-              Send a Brief — From £39
+            <button onclick="switchTab('request')" class="bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold px-6 py-3 rounded-2xl text-sm fab-shadow transition">
+              + Send Request Now
             </button>
-            <button onclick="switchTab('track')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3 rounded-xl text-sm transition">
-              Try Job Tracker
+            <button onclick="switchTab('track')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3 rounded-2xl text-sm transition">
+              Preview Job #ZW-104
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="filterCards('all', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#232645] text-white">All</button>
-        <button onclick="filterCards('land', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Land & Roads</button>
-        <button onclick="filterCards('farms', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Farms</button>
-        <button onclick="filterCards('builds', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Builds & Equipment</button>
-        <button onclick="filterCards('wildcard', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Errands & Wildcard</button>
+      <!-- Quick Action Shortcuts (App-style) -->
+      <div class="grid grid-cols-3 gap-3">
+        <button onclick="startPreset('Plot / Land Check')" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center shadow-sm transition active:scale-95">
+          <div class="text-xl mb-1">📍</div>
+          <div class="text-xs font-bold text-[#232645]">Check a Spot</div>
+          <div class="text-[10px] text-slate-500">From £39</div>
+        </button>
+        <button onclick="startPreset('Build / Farm Audit')" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center shadow-sm transition active:scale-95">
+          <div class="text-xl mb-1">🏗️</div>
+          <div class="text-xs font-bold text-[#232645]">Build / Farm</div>
+          <div class="text-[10px] text-slate-500">From £65</div>
+        </button>
+        <button onclick="startPreset('Custom / Wildcard Errand')" class="bg-[#232645] hover:bg-[#1a1d36] text-white rounded-2xl p-3.5 text-center shadow-sm transition active:scale-95">
+          <div class="text-xl mb-1">✨</div>
+          <div class="text-xs font-bold">Anything Else</div>
+          <div class="text-[10px] text-[#9df070]">Quote First</div>
+        </button>
       </div>
 
-      <!-- Example Cards Grid -->
-      <div id="example-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <article data-cat="land" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="h-40 bg-slate-200 relative overflow-hidden">
+      <!-- Filter Strip -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterCards('all', this)" class="fpill shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#232645] text-white">All Examples</button>
+        <button onclick="filterCards('land', this)" class="fpill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Land & Roads</button>
+        <button onclick="filterCards('farms', this)" class="fpill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Farms</button>
+        <button onclick="filterCards('builds', this)" class="fpill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Builds & Gear</button>
+        <button onclick="filterCards('wildcard', this)" class="fpill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">Wildcard</button>
+      </div>
+
+      <!-- Example Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article data-cat="land" class="ecard bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-gradient-to-br from-emerald-900 to-slate-800 relative overflow-hidden">
             <img src="hero-drone.jpg" alt="Roadside plot" onerror="this.style.display='none'" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Land & Roads</span>
+            <span class="absolute top-3 left-3 bg-[#232645]/85 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Land & Roads</span>
           </div>
           <div class="p-4">
             <h3 class="font-bold text-[#232645] text-sm mb-1">Roadside & Plot Frontage</h3>
-            <p class="text-xs text-slate-600">Check traffic flow, beacons, clearing, and neighboring activity.</p>
+            <p class="text-xs text-slate-600">Traffic flow, beacons, clearing, and neighboring activity.</p>
           </div>
         </article>
 
-        <article data-cat="farms" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="h-40 bg-slate-200 relative overflow-hidden">
+        <article data-cat="farms" class="ecard bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-gradient-to-br from-emerald-800 to-green-950 relative overflow-hidden">
             <img src="farm-aerial.jpg" alt="Farm aerial" onerror="this.style.display='none'" class="w-full h-full object-cover" />
             <span class="absolute top-3 left-3 bg-[#3f8f18] text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Farms</span>
           </div>
           <div class="p-4">
             <h3 class="font-bold text-[#232645] text-sm mb-1">Rural & Farm Audits</h3>
-            <p class="text-xs text-slate-600">Verify caretakers, crops, structures, and bush clearing out of town.</p>
+            <p class="text-xs text-slate-600">Caretaker presence, crops, structures, and bush clearing.</p>
           </div>
         </article>
 
-        <article data-cat="builds" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="h-40 bg-slate-200 relative overflow-hidden">
+        <article data-cat="builds" class="ecard bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
             <img src="dam-liner.jpg" alt="Dam liner check" onerror="this.style.display='none'" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Equipment</span>
+            <span class="absolute top-3 left-3 bg-[#232645]/85 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Equipment</span>
           </div>
           <div class="p-4">
-            <h3 class="font-bold text-[#232645] text-sm mb-1">Dam Liners, Solar & Installs</h3>
-            <p class="text-xs text-slate-600">Confirm installations, boreholes, tanks, or repairs match what you paid for.</p>
+            <h3 class="font-bold text-[#232645] text-sm mb-1">Dam Liners, Solar & Gear</h3>
+            <p class="text-xs text-slate-600">Verify installs, boreholes, tanks, or repairs match invoices.</p>
           </div>
         </article>
 
-        <article data-cat="builds" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="h-40 bg-slate-200 relative overflow-hidden">
-            <img src="plot-slab.jpg" alt="Concrete slab" onerror="this.style.display='none'" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Builds</span>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-[#232645] text-sm mb-1">Slabs, Fences & Materials</h3>
-            <p class="text-xs text-slate-600">Unannounced counts of cement, blocks, steel, and active workers on site.</p>
-          </div>
-        </article>
-
-        <article data-cat="builds" class="example-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-          <div class="h-40 bg-slate-200 relative overflow-hidden">
-            <img src="interior-build.jpg" alt="Interior build" onerror="this.style.display='none'" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-[#232645]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Interiors</span>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-[#232645] text-sm mb-1">Walkthroughs & Handovers</h3>
-            <p class="text-xs text-slate-600">Plastering, burglar bars, roof sheets, or tenant move-in/move-out condition.</p>
-          </div>
-        </article>
-
-        <article data-cat="wildcard" class="example-card bg-[#232645] text-white rounded-2xl p-5 flex flex-col justify-between shadow-sm">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-[#7ae048] bg-white/10 px-2.5 py-1 rounded-full">Wildcard</span>
-            <h3 class="font-bold text-base mt-3 mb-2">Anything Else?</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Pre-buy car checks, verifying shops/sellers, market price checks, school receipts, or event attendance.</p>
-          </div>
-          <button onclick="switchTab('brief')" class="mt-4 w-full bg-[#3f8f18] hover:bg-[#4da920] text-white font-bold py-2.5 rounded-xl text-xs transition">
-            Pitch Custom Task →
-          </button>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= TAB 2: NEW BRIEF ================= -->
-    <section id="tab-brief" class="tab-panel">
-      <div class="max-w-xl mx-auto bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200">
-        <span class="inline-block bg-[#3f8f18]/10 text-[#3f8f18] text-[11px] font-bold uppercase px-3 py-1 rounded-full mb-3">Step 1 • Free Scoping</span>
-        <h2 class="text-2xl font-extrabold text-[#232645] mb-1">Tell Menso What to Look At</h2>
-        <p class="text-xs text-slate-600 mb-6">No payment taken right now. We confirm feasibility on WhatsApp first, then share your Stripe or PayPal checkout.</p>
-
-        <form action="https://formspree.io/f/xqpbyald" method="POST" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-7
+        <article data-cat="builds" class="ecard bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          <div class="h-40 bg-gradient-to-br from-slate-700 to
